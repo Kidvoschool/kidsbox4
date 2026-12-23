@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kids Box 4 • Unit 3 • Health Matters</title>
+<style>
+:root{--ink:#23436c;--blue:#48b9e9;--mint:#66d6b2;--yellow:#ffda68;--coral:#ff8e9d;--lilac:#b6a0f4;--paper:#fffefa;--line:#d9edf2;--shadow:0 12px 30px #315f8c20}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Inter,"Trebuchet MS",system-ui,sans-serif;color:var(--ink)}
+body{background:linear-gradient(135deg,#d8fbf0,#d9f0ff 48%,#ffe5ed);overflow:hidden}
+body:before{content:"✿  ✚   ❀   ♥    ✿       ✚   ❀";position:fixed;inset:0;pointer-events:none;color:#64bfa777;font-size:clamp(24px,4vw,48px);letter-spacing:35px;line-height:2.3;opacity:.38;white-space:pre-wrap;transform:rotate(-8deg);z-index:0}
+header{height:72px;display:flex;align-items:center;gap:12px;padding:10px 22px;position:relative;z-index:3}
+.logo{font-size:clamp(17px,2.2vw,27px);font-weight:1000;color:#fff;text-shadow:0 3px #268f80,2px 5px #268f80}
+.unit,.score{background:#fff;border:3px solid #fff;border-radius:18px;padding:7px 12px;font-weight:950;box-shadow:0 4px 0 #a8d9d3}
+.unit{color:#269b7c}.score{margin-left:auto;color:#c17b18;border-color:#ffe69a}
+.progress{height:11px;margin:0 22px 9px;background:#ffffffb8;border:2px solid #fff;border-radius:20px;overflow:hidden;position:relative;z-index:3}
+.progress>div{height:100%;width:0;background:linear-gradient(90deg,#55d8a0,#ffdc62,#ff91b0);transition:width .25s}
+main{height:calc(100dvh - 106px);padding:0 16px 16px;position:relative;z-index:1}
+.screen{height:100%;overflow:auto;padding:clamp(8px,1.2vw,16px);display:none}.screen.active{display:block}
+.panel,.pagewrap{max-width:1480px;margin:0 auto;background:#ffffffed;border:4px solid #fff;border-radius:28px;box-shadow:var(--shadow);padding:clamp(16px,2.3vw,28px)}
+h1{font-size:clamp(30px,4.5vw,56px);line-height:1.03;margin:0 0 10px;color:#24569a;text-shadow:0 3px #d8f6f4}
+h2{font-size:clamp(21px,2.7vw,32px);margin:0 0 12px;color:#285c91}
+p{line-height:1.55}.eyebrow{font-weight:900;color:#279d84;margin-bottom:8px;font-size:clamp(14px,1.7vw,18px)}
+.btn{border:0;border-radius:16px;padding:12px 19px;font-weight:950;font-size:16px;color:#fff;background:linear-gradient(#59c7f2,#278ee0);box-shadow:0 5px #1971b6;cursor:pointer}
+.btn.green{background:linear-gradient(#85e58b,#35bd76);box-shadow:0 5px #23945a}.btn.yellow{background:linear-gradient(#ffe88a,#ffc24a);box-shadow:0 5px #d99b29;color:#704c0b}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:20px;min-height:0;max-height:calc(100dvh - 155px);padding:clamp(14px,2vw,24px)}
+.heroArt{background:linear-gradient(145deg,#c9f5ee,#dcecff,#ffe4a8);border:4px solid white;border-radius:28px;padding:16px;text-align:center;font-size:clamp(52px,8vw,105px);box-shadow:inset 0 0 0 2px #bce8dc}
+.heroArt small{display:block;font-size:17px;font-weight:900;color:#428d89}
+.moodgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.mood{border:3px solid white;border-radius:22px;padding:15px 8px;background:#e9faff;box-shadow:0 5px #c3dfec;cursor:pointer;font-weight:900;font-size:clamp(17px,2vw,22px);color:#27517d}
+.mood:nth-child(2n){background:#fff4cf}.mood:nth-child(3n){background:#fce3ed}.emoji{display:block;font-size:clamp(40px,5vw,60px);line-height:1.2;margin-bottom:6px}
+.mood.selected{outline:4px solid #45c88b;background:#dcffe8}
+.wordcards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:20px 0}
+.wordcard{border:3px solid white;border-radius:20px;padding:16px 10px;text-align:center;background:linear-gradient(145deg,#e6fbff,#dff7ee);box-shadow:0 5px #c7e6e7}
+.wordcard:nth-child(3n+2){background:linear-gradient(145deg,#fff6d5,#ffe8ee)}.wordcard:nth-child(3n){background:linear-gradient(145deg,#eee8ff,#e1f4ff)}
+.wordcard b{display:block;font-size:clamp(19px,2vw,26px);color:#275c92}.wordcard span{font-weight:750;color:#63819a}
+.pagewrap{padding:0;overflow:hidden}
+.pagehead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;background:linear-gradient(90deg,#dffaf4,#e7f1ff,#fff0d6);flex-wrap:wrap}
+.pagehead strong{font-size:clamp(17px,2vw,24px)}
+.zoom{display:flex;gap:7px;align-items:center;font-weight:850}.zoom button{border:0;border-radius:11px;padding:7px 13px;background:white;color:#1765a7;font-size:20px;font-weight:1000;box-shadow:0 3px #c2dce9;cursor:pointer}
+.imageviewport{overflow:auto;max-height:70vh;background:#f0fbff;text-align:center;padding:10px}
+.pageimg{width:auto;max-width:100%;max-height:68vh;height:auto;object-fit:contain;display:block;margin:0 auto;transform-origin:top center;transition:transform .15s}
+.mediaRow{display:flex;flex-wrap:wrap;gap:9px;padding:12px 16px;background:#f7fcff}
+.track{border:0;border-radius:13px;padding:11px 17px;background:linear-gradient(135deg,#e1f8ff,#d8f6eb);color:#23618d;font-weight:950;box-shadow:0 4px #b8dbe5;cursor:pointer}
+.track.open{background:#d7ffe4;box-shadow:0 4px #a3d9b2}
+.audioReveal{display:none;align-items:center;gap:8px;padding:8px 12px;background:#effaff;border-radius:13px}.audioReveal.show{display:flex}.audioReveal audio{width:min(420px,60vw)}
+.mediaBtn{border:0;border-radius:12px;background:#ffe4ef;color:#a42c69;padding:10px 13px;font-weight:900;cursor:pointer}
+.taskarea{padding:20px clamp(14px,2vw,28px) 26px;background:linear-gradient(180deg,#fffefa,#f4fbff);border-top:2px dashed #c8e5e8}
+.task{background:white;border:2px solid #e0f0f2;border-radius:22px;padding:18px;margin:14px 0;box-shadow:0 5px 16px #3b7ca00b}
+.taskhead{display:flex;align-items:center;gap:10px;margin-bottom:12px}.num{width:36px;height:36px;display:grid;place-items:center;border-radius:12px;background:#ffdf78;color:#8a5b0a;font-weight:1000;font-size:19px}.tasktitle{font-size:clamp(18px,2vw,24px);font-weight:950;color:#285a8f}
+.hint{color:#6b8299;font-weight:700;margin:4px 0 12px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.qcard{background:#f1faff;border:2px solid #d4edf6;border-radius:16px;padding:13px}
+.qcard label{font-weight:850;display:block;margin-bottom:8px}
+input[type=text],textarea,select{width:100%;padding:11px 12px;border:2px solid #a9d8eb;border-radius:12px;font:inherit;font-weight:700;color:#244d75;background:white}
+textarea{min-height:85px;resize:vertical}
+select{cursor:pointer}
+.feedback{min-height:26px;font-weight:900;color:#21875e;margin:10px 0}
+.checkbtn{border:0;border-radius:13px;padding:10px 16px;background:#44c77c;color:white;font-weight:950;cursor:pointer;box-shadow:0 4px #27995c}
+.pairgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.paircol{display:grid;gap:8px}
+.pair{border:2px solid white;border-radius:13px;padding:11px;background:#e9f8ff;font-weight:900;cursor:pointer;box-shadow:0 3px #c8e2ed}.pair:nth-child(even){background:#fff3d1}.pair.selected{outline:3px solid #a58bed}.pair.done{background:#d9ffe4;opacity:.85}
+.calendargrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}.calendar{border:2px solid #c8e6ed;border-radius:15px;background:#f4fbff;padding:9px 4px;text-align:center;font-weight:950}.calendar:before{content:"";display:block;height:7px;border-radius:8px;background:#ff9d9d;margin-bottom:8px}.calendar .day{font-size:clamp(12px,1.3vw,17px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.chip{border:2px solid #fff;border-radius:12px;padding:9px 12px;background:#fff0c9;font-weight:900;cursor:grab;box-shadow:0 3px #e5d5a5}.chip.used{opacity:.35;pointer-events:none}
+.dropgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.dropbox{min-height:125px;border:3px dashed #9ccfdc;border-radius:17px;padding:10px;background:#f0fbff}.dropbox:nth-child(2){background:#fff8df}.dropbox:nth-child(3){background:#fceaf1}.dropbox:nth-child(4){background:#edf0ff}.dropbox strong{display:block;text-align:center;margin-bottom:8px;color:#285d8c}.dropbox.over{border-color:#35b77a;background:#e1ffe9}
+.droptag{display:inline-block;margin:3px;padding:6px 8px;border-radius:9px;background:#d9f4e6;font-weight:850}
+.tablewrap{overflow-x:auto}table{width:100%;border-collapse:separate;border-spacing:5px;min-width:520px}th{background:#dff5f2;padding:10px;border-radius:10px}td{padding:5px;background:#f4faff;border-radius:9px}td input{min-width:100px}
+.riddle{background:#fff7df;border:2px solid #ffe2a0;border-radius:15px;padding:13px}.riddle b{display:block;margin-bottom:8px}
+.storylist{display:grid;gap:8px}.storyline{display:flex;align-items:center;gap:10px;background:#f3f9ff;border:2px solid #d9eaf4;padding:10px;border-radius:12px}.storyline select{max-width:95px}
+.modal{display:none;position:fixed;inset:0;background:#12304bdd;z-index:20;align-items:center;justify-content:center;padding:18px}.modal.open{display:flex}.modalbox{width:min(100%,1000px);background:white;border-radius:20px;padding:12px}.modal video{width:100%;max-height:78vh;background:#07182d;border-radius:14px}.close{float:right;border:0;border-radius:10px;padding:8px 13px;font-size:22px;background:#ffe5ed;cursor:pointer}
+.nav{position:fixed;bottom:12px;left:0;right:0;display:flex;justify-content:center;gap:12px;z-index:15;pointer-events:none}.nav button{pointer-events:auto;min-width:112px}.nav .back{background:linear-gradient(#fff,#e8f6ff);color:#2166a6;box-shadow:0 4px #9dc9e6}.nav .next{min-width:145px}
+@media(max-width:800px){.wordcards{grid-template-columns:repeat(2,1fr)}.calendargrid{grid-template-columns:repeat(4,1fr)}.dropgrid{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:1fr 1fr}.imageviewport{max-height:60vh}.pageimg{max-height:58vh}}
+@media(max-width:520px){header{height:62px;padding:8px 10px}.unit{display:none}main{height:calc(100dvh - 95px);padding:0 5px 12px}.screen{padding:7px}.hero{grid-template-columns:1fr}.heroArt{font-size:70px}.moodgrid{grid-template-columns:repeat(2,1fr)}.grid2,.grid3,.pairgrid{grid-template-columns:1fr}.calendargrid{grid-template-columns:repeat(2,1fr)}.dropgrid{grid-template-columns:1fr 1fr}.pagehead{padding:9px}.imageviewport{max-height:52vh}.pageimg{max-height:50vh}.audioReveal{width:100%;flex-wrap:wrap}.audioReveal audio{width:100%}.nav button{min-width:90px}.taskarea{padding:12px}}
+
+.bright-table{border-radius:18px;overflow:auto;background:linear-gradient(135deg,#effcff,#fff8df);padding:8px;border:2px solid #cce9ef}
+.bright-table table{width:100%;border-collapse:separate;border-spacing:5px;min-width:650px}
+.bright-table th,.bright-table td{background:#fff;border:2px solid #d6edf0;border-radius:12px;padding:9px;vertical-align:middle}
+.bright-table th{background:linear-gradient(135deg,#dff8ef,#e5f1ff);font-weight:950}
+.bright-table input,.bright-table textarea{width:100%;min-width:110px;border:2px solid #d7e9ef;border-radius:10px;padding:9px;font:inherit}
+.bright-table textarea{min-height:66px;resize:vertical}
+.fixedname{display:inline-block;background:#fff0b9;border-radius:10px;padding:8px 14px;color:#8a5b0a}
+.example-answer{display:inline-block;background:#e4f8e9;border-radius:10px;padding:8px 12px;color:#237b55}
+.slide-count{font-size:.78em;color:#6388a3;font-weight:800}
+.storycard{background:linear-gradient(90deg,#fff8dc,#eefaff);border:2px solid #d9edf2;border-radius:15px;padding:12px;margin:8px 0;display:flex;align-items:center;gap:12px}
+.storytext{flex:1}
+.movebuttons{display:flex;gap:6px}
+.movebuttons button{border:0;border-radius:9px;background:#dff5ff;color:#1765a7;padding:9px 12px;font-weight:1000;cursor:pointer;box-shadow:0 3px #b7dce9}
+.checklist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.checkline{background:#f0fbff;border:2px solid #d8edf0;border-radius:13px;padding:10px;font-weight:750}
+
+.warmup-panel{max-width:1120px;margin:0 auto;padding:clamp(14px,2vw,22px)}
+.symptom-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.symptom-card{text-align:center;background:linear-gradient(145deg,#f2fbff,#fff6df);border:2px solid #d8edf0}
+.symptom-emoji{font-size:clamp(48px,6vw,70px);line-height:1.2}
+.speakcard{cursor:pointer;color:inherit;font:inherit;width:100%;border:3px solid white}
+.speakcard:focus,.speakcard:hover{outline:3px solid #72d7b0;transform:translateY(-2px)}
+
+.optioncard{display:flex;align-items:center;gap:8px;background:#f1fbff;border:2px solid #d8edf0;border-radius:13px;padding:12px;font-weight:750;cursor:pointer}
+.optioncard:has(input:checked){background:#e0f9e9;border-color:#69c995}
+
+.wordwall-panel{max-width:760px;margin:24px auto 18px;padding:18px;background:linear-gradient(135deg,#effcff,#fff6df);border:2px solid #cce9ef;border-radius:22px;text-align:left}
+.wordwall-panel h2{text-align:center;margin-top:0}
+.wordwall-panel p{text-align:center;color:#587487}
+.wordwall-link{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:9px 0;padding:13px 16px;background:white;border:2px solid #d7edf0;border-radius:14px;color:#245c78;text-decoration:none;font-weight:850;box-shadow:0 3px 0 #dceef0}
+.wordwall-link:hover{transform:translateY(-2px);border-color:#72d7b0;background:#f8fffb}
+.wordwall-link span{font-size:.82em;color:#438e76;white-space:nowrap}
+.storycard{user-select:none}
+
+.media-top{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px;align-items:center}
+.standalone-tasks{padding-top:14px}
+.table-answer{display:inline-block;padding:9px 11px;border-radius:10px;background:#e7f7ed;color:#24734f;font-weight:850}
+
+.removed-page-note{min-height:80px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#f1fbff,#fff8e8);border:2px dashed #c7e5ed;border-radius:18px;color:#54798d;font-weight:850;margin:12px 0;padding:20px}
+.drawing-instructions{text-align:center;margin:6px 0 14px}
+.drawing-instructions h2{margin:4px 0 8px;color:#285b82}
+.drawing-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin:12px 0}
+.drawtool,.colorpick,.widthpick{border:2px solid #d5eaf0;background:#f7fcff;border-radius:12px;padding:9px 14px;font-weight:850;color:#315d78}
+.drawtool{cursor:pointer}
+.drawtool.active{background:#dff8eb;border-color:#53bd8a;box-shadow:0 2px 0 #b6e4cd}
+.drawtool.clear{background:#fff1ed;border-color:#f4c9bc}
+.colorpick,.widthpick{display:flex;align-items:center;gap:8px}
+.draw-canvas-wrap{position:relative;width:100%;aspect-ratio:16/9;background:#fff;border:3px solid #d5e9ef;border-radius:18px;overflow:hidden;box-shadow:0 5px 18px #24506a16}
+#drawingCanvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair;background:#fff}
+.draw-labels{position:absolute;top:10px;left:0;right:0;display:flex;justify-content:space-around;pointer-events:none;z-index:1}
+.draw-labels span{width:44%;text-align:center;font-size:clamp(20px,3vw,38px);font-weight:1000;color:#b9c9d4;opacity:.65}
+.draw-divider{position:absolute;top:0;bottom:0;left:50%;border-left:2px dashed #e1eaf0;pointer-events:none}
+
+.contraction-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.contraction-card{margin:0}
+.contraction-sentence{font-weight:850;margin-bottom:12px}
+.contraction-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.contraction-controls label{display:flex;flex-direction:column;gap:5px;font-weight:750;color:#46677c}
+.contraction-controls input,.contraction-controls select{width:100%;min-width:0;border:2px solid #d7e9ef;border-radius:10px;padding:9px;font:inherit}
+.draw-canvas-wrap{width:min(100%,calc((100dvh - 275px)*16/9));max-height:calc(100dvh - 275px);aspect-ratio:16/9;margin:0 auto}
+.drawing-instructions{margin:0 0 5px}
+.drawing-instructions h2{font-size:clamp(18px,2vw,25px);margin:0 0 4px}
+.drawing-instructions p{margin:0 0 5px}
+.drawing-toolbar{margin:6px 0;gap:7px}
+.drawtool,.colorpick,.widthpick{padding:6px 10px}
+@media(max-height:760px){.draw-canvas-wrap{max-height:calc(100dvh - 235px);width:min(100%,calc((100dvh - 235px)*16/9))}}
+@media(max-width:700px){.contraction-list{grid-template-columns:1fr}.contraction-controls{grid-template-columns:1fr 1fr}}
+</style></head><body>
+<header><div class="logo">🌿 HEALTH MATTERS!</div><div class="unit">KIDS BOX 4 • UNIT 3</div><div class="score">⭐ <span id="score">0</span></div></header>
+<div class="progress"><div id="bar"></div></div><main id="main"></main>
+<div class="nav"><button class="btn back" id="back">← Back</button><button class="btn next" id="next">Next →</button></div>
+<div class="modal" id="videoModal"><div class="modalbox"><button class="close" id="closeVideo">×</button><video id="videoPlayer" controls playsinline></video></div></div>
+<script>
+const A={"audio_Track 25":"media/unit3/audio01.mp3","audio_Track 26":"media/unit3/audio02.mp3","audio_Track 27":"media/unit3/audio03.mp3","audio_Track 28":"media/unit3/audio04.mp3","audio_Track 29":"media/unit3/audio05.mp3","audio_Track 30":"media/unit3/audio06.mp3","audio_Track 31":"media/unit3/audio07.mp3","audio_Activity Book Track 05":"media/unit3/audio08.mp3","video_language":"media/unit3/video01.mp4","video_song":"media/unit3/video02.mp4","video_karaoke":"media/unit3/video03.mp4","video_locks":"media/unit3/video04.mp4","video_story":"media/unit3/video05.mp4","img_0":"media/unit3/img01.jpg","img_1":"media/unit3/img02.jpg","img_2":"media/unit3/img03.jpg","img_3":"media/unit3/img04.jpg","img_4":"media/unit3/img05.jpg","img_5":"media/unit3/img06.jpg","img_6":"media/unit3/img07.jpg","img_7":"media/unit3/img08.jpg","img_8":"media/unit3/img09.jpg","img_9":"media/unit3/img10.jpg","img_10":"media/unit3/img11.jpg","img_11":"media/unit3/img12.jpg","img_12":"media/unit3/img13.jpg","img_13":"media/unit3/img14.jpg","img_14":"media/unit3/img15.png","img_15":"media/unit3/img16.jpg","video_clil":"media/unit3/video06.mp4"};
+const P=[{"title": "Student’s Book • Page 28", "img": "img_0", "audio": ["Track 25", "Track 26"], "video": []}, {"title": "Activity Book • Page 26", "img": "img_1", "audio": [], "video": []}, {"title": "Activity Book • Page 29", "img": "img_2", "audio": [], "video": []}, {"title": "Student’s Book • Page 29", "img": "img_3", "audio": [], "video": []}, {"title": "Student’s Book • Page 30", "img": "img_4", "audio": ["Track 27"], "video": ["language"]}, {"title": "Activity Book • Page 30", "img": "img_5", "audio": [], "video": []}, {"title": "Student’s Book • Page 31", "img": "img_6", "audio": ["Track 28", "Track 29"], "video": ["song", "karaoke"]}, {"title": "Activity Book • Page 31", "img": "img_7", "audio": [], "video": []}, {"title": "Student’s Book • Page 32", "img": "img_8", "audio": ["Track 30"], "video": ["locks"]}, {"title": "Activity Book • Page 32", "img": "img_9", "audio": [], "video": []}, {"title": "Student’s Book • Page 33 • Lock & Key", "img": "img_10", "audio": ["Track 31"], "video": ["story"]}, {"title": "CLIL • Page 34", "img": "img_12", "audio": [], "video": ["clil"]}, {"title": "Student’s Book • Page 35", "img": "img_14", "audio": [], "video": []}, {"title": "Activity Book • Page 34", "img": "img_13", "audio": [], "video": []}, {"title": "Review • Page 35", "img": "img_15", "audio": [], "video": []}];
+const FLOW=[
+{type:'page',p:0},
+{type:'tasks',title:'Student’s Book • Page 28 • Extra practice',body:task('Days of the week • Match the calendar days',daysTask(),1)+task('Irregular verbs • Present → Past',irregularTask(),2)+task('Health vocabulary • Choose the symptom',healthVocabTask(),3)},
+{type:'page',p:1},
+{type:'tasks',title:'Activity Book • Page 26 • Mini Diary',body:task('Complete the mini diary',diaryClozeTask(),1)},
+{type:'page',p:2},
+{type:'tasks',title:'Health Matters • Health Problems',body:task('What is the problem?',symptomsTask(),1)},
+{type:'page',p:3},
+{type:'page',p:4},
+{type:'tasks',title:'Student’s Book • Page 30 • Extra practice',body:task('Past Simple questions • Build the questions',questionsTask(),1)+task('Finish the sentences • Stella’s dream',sentenceStarters(),2)},
+{type:'page',p:5},
+{type:'tasks',title:'Student’s Book • Page 31 • Food Words',body:task('Listen and choose • Food words',foodSongTask(),1)},
+{type:'page',p:6},
+{type:'page',p:7},
+{type:'page',p:8},
+{type:'tasks',title:'Student’s Book • Page 32 • Extra practice',body:task('B or V? • Spelling practice',bvTask(),1)},
+{type:'page',p:9},
+{type:'tasks',title:'Activity Book • Page 32 • Drawing time',body:drawingTask()},
+{type:'page',p:10},
+{type:'page',p:11},
+{type:'page',p:12},
+{type:'page',p:13},
+{type:'page',p:14}
+];
+let current=0,score=0,zoom=1,pairFirst=null,dragWord=null,donePairs=0;
+const main=document.getElementById('main');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function speakWord(word){if(!('speechSynthesis' in window)){feedback('pronunciationHint','Audio pronunciation is not supported in this browser.');return}window.speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(word);u.lang='en-GB';u.rate=.82;window.speechSynthesis.speak(u);feedback('pronunciationHint',`🔊 ${word}`)}
+function award(n=1){score+=n;document.getElementById('score').textContent=score}
+function feedback(id,msg){let el=document.getElementById(id);if(el)el.textContent=msg}
+function task(title,body,n=1){return `<div class="task"><div class="taskhead"><span class="num">${n}</span><span class="tasktitle">${title}</span></div>${body}</div>`}
+function checkText(id,answers){let v=(document.getElementById(id)?.value||'').trim().toLowerCase().replace(/[.!?]/g,'');return answers.map(x=>x.toLowerCase()).includes(v)}
+function audioMarkup(label){let key='audio_'+label;return `<div><button class="track" onclick="toggleTrack('${esc(label)}')">🎧 ${esc(label)}</button><div class="audioReveal" id="reveal_${slug(label)}"><button class="mediaBtn" onclick="seek('${slug(label)}',-10)">↶ 10s</button><audio id="player_${slug(label)}" controls preload="metadata" src="${A[key]||''}"></audio><button class="mediaBtn" onclick="seek('${slug(label)}',10)">10s ↷</button></div></div>`}
+function slug(s){return s.toLowerCase().replace(/[^a-z0-9]+/g,'_')}
+function toggleTrack(label){let r=document.getElementById('reveal_'+slug(label));r.classList.toggle('show')}
+function seek(id,d){let a=document.getElementById('player_'+id);if(a)a.currentTime=Math.max(0,Math.min(a.duration||1e9,a.currentTime+d))}
+function videoBtn(key){let names={language:'Language video',song:'Song video',karaoke:'Karaoke video',locks:'Lock’s sounds & spelling',story:'Lock & Key story',clil:'CLIL video'};return `<button class="mediaBtn" onclick="openVideo('${key}')">▶ ${names[key]}</button>`}
+function pageBlock(p,index){zoom=1;let media=(p.audio||[]).map(audioMarkup).join('')+(p.video||[]).map(videoBtn).join('');
+return `<div class="pagewrap"><div class="pagehead"><strong>${p.title} <span class="slide-count">• Book page</span></strong>${[7,13].includes(index)?``:`<div class="zoom">Image size <button onclick="changeZoom(-.1)">−</button><button onclick="changeZoom(.1)">+</button><button onclick="resetZoom()">Reset</button></div>`}</div><div class="mediaRow media-top">${media}</div>${[7,13].includes(index)?`<div class="removed-page-note">📚 Interactive Activity Book tasks</div>`:`<div class="imageviewport" id="viewport"><img class="pageimg" id="pageimg" src="${A[p.img]}" alt="${p.title}"></div>`}<div class="taskarea">${tasksFor(index)}</div></div>`}
+function tasksFor(i){
+switch(i){
+case 0:return '';
+case 1:return '';
+case 2:return '';
+case 3:return task('Last weekend • Complete the story',weekendTask(),1)+task('Now write about your weekend',`<p class="hint">Write 4–6 sentences about your last weekend.</p><textarea placeholder="Last weekend, I ..."></textarea>`,2)+task('Because • Join the ideas',becauseTask(),3);
+case 4:return '';
+case 5:return task('Yesterday • Complete the table',yesterdayTable(),1)+task('Write five sentences about the children',`<p class="hint">Use the information in the table. Write five complete sentences.</p>${Array.from({length:5},(_,k)=>`<input type="text" placeholder="Sentence ${k+1}..." style="margin:5px 0">`).join('')}`,2);
+case 6:return '';
+case 7:return task('Put the words in groups',categoryTask(),1)+task('My day • Morning, afternoon and evening',myDayTable(),2)+task('Food riddles',riddlesTask(),3);
+case 8:return '';
+case 9:return '';
+case 10:return task('Lock & Key • Put the story in order',storyOrderTask(),1)+task('Lock & Key • Check your understanding',storyQuizTask(),2);
+case 11:return task('Dream jobs • Guess the profession',jobsGuessTask(),1);
+case 12:return task('Read and tick the correct options',dreamTickTask(),1);
+case 13:return task('Pronouns and contractions • Read, circle and write',contractionsTask(),1)+task('Plan • Make notes for your dream job',dreamPlanTask(),2)+task('My dream job • Write a blog entry',dreamBlogTask(),3)+task('Edit • Check your blog',dreamBlogChecklist(),4);
+case 14:return '';
+}
+return ''}
+function daysTask(){let days=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],ru=['понедельник','вторник','среда','четверг','пятница','суббота','воскресенье'];let shuffled=[...ru].sort(()=>Math.random()-.5);return `<p class="hint">Match each calendar day with its Russian translation. Tap a day, then tap its translation.</p><div class="calendargrid">${days.map((d,k)=>`<div class="calendar"><div class="day">${d}</div><select id="day${k}"><option value="">Choose translation</option>${shuffled.map(x=>`<option>${x}</option>`).join('')}</select></div>`).join('')}</div><div class="feedback" id="daysfb"></div><button class="checkbtn" onclick="checkDays()">Check days ✓</button>`}
+function checkDays(){let a=['понедельник','вторник','среда','четверг','пятница','суббота','воскресенье'],n=0;a.forEach((x,i)=>{let e=document.getElementById('day'+i);if(e.value===x){n++;e.style.borderColor='#43c47c'}else e.style.borderColor='#f18a9a'});feedback('daysfb',`${n}/7 correct ${n===7?'🏆 Excellent!':'Try again.'}`);if(n===7)award(2)}
+function irregularTask(){let p=[['am / is','was'],['are','were'],['have','had'],['drink','drank'],['see','saw'],['give','gave'],['take','took'],['go','went'],['eat','ate']];return `<p class="hint">Write the past form of each verb.</p><div class="grid3">${p.map((x,i)=>`<div class="qcard"><label>${x[0]} →</label><input id="irr${i}" type="text" placeholder="Past form"></div>`).join('')}</div><div class="feedback" id="irrfb"></div><button class="checkbtn" onclick="checkInputs('irr',${JSON.stringify(p.map(x=>x[1]))},'irrfb')">Check answers ✓</button>`}
+function checkInputs(prefix,ans,fb){let n=0;ans.forEach((x,i)=>{let e=document.getElementById(prefix+i);let ok=!!e&&e.value.trim().toLowerCase()===String(x).toLowerCase();if(ok)n++;if(e)e.style.borderColor=ok?'#43c47c':'#f18a9a'});feedback(fb,`${n}/${ans.length} correct ${n===ans.length?'🌟':'Keep trying!'}`);if(n===ans.length)award(2)}
+function healthVocabTask(){
+let q=[
+['🤕','A person is holding their head.','headache'],
+['🤧','A person has ...','runny nose'],
+['😷💨','A person is ...','coughing'],
+['😖🗣️','A person has ...','sore throat']
+];
+let opts=['headache','runny nose','coughing','sore throat'];
+return `<p class="hint">Look at each emoji and choose the correct symptom.</p><div class="grid2 symptom-grid">${q.map((x,i)=>`<div class="qcard symptom-card"><div class="symptom-emoji">${x[0]}</div><p>${x[1]}</p><select id="hv${i}"><option value="">Choose a symptom</option>${opts.map(y=>`<option>${y}</option>`).join('')}</select></div>`).join('')}</div><div class="feedback" id="hvfb"></div><button class="checkbtn" type="button" onclick="checkMapped('hv',['headache','runny nose','coughing','sore throat'],'hvfb')">Check symptoms ✓</button>`
+}
+function checkMapped(pre,ans,fb){let n=0;ans.forEach((x,i)=>{let e=document.getElementById(pre+i);let ok=!!e&&e.value===String(x);if(ok)n++;if(e)e.style.borderColor=ok?'#43c47c':'#f18a9a'});feedback(fb,`${n}/${ans.length} correct.`);if(n===ans.length)award(2)}
+function pastFormsTask(){let p=['is','have','eat','drink','go','see','take','give','are'];return `<p class="hint">Write the Past Simple form of each verb.</p><div class="grid3">${p.map((x,i)=>`<div class="qcard"><label>${x}</label><input id="pf${i}" type="text" placeholder="Past form"></div>`).join('')}</div><div class="feedback" id="pffb"></div><button class="checkbtn" onclick="checkInputs('pf',['was','had','ate','drank','went','saw','took','gave','were'],'pffb')">Check answers ✓</button>`}
+function diaryClozeTask(){let qs=[['Yesterday Stella ___ at home.','was'],['She ___ a temperature.','had'],['She ___ some water.','drank'],['She ___ to the doctor.','went'],['The doctor ___ her some medicine.','gave']];return `<p class="hint">Complete the mini diary with the correct past forms.</p>${qs.map((q,i)=>`<div class="qcard" style="margin:7px 0"><label>${q[0]}</label><input id="dc${i}" type="text" placeholder="Missing word"></div>`).join('')}<div class="feedback" id="dcfb"></div><button class="checkbtn" onclick="checkInputs('dc',${JSON.stringify(qs.map(x=>x[1]))},'dcfb')">Check diary ✓</button>`}
+function symptomsTask(){let q=[['You sneeze and your nose is blocked.','have a cold'],['You feel hot and your temperature is high.','have a temperature'],['Your tooth hurts.','toothache'],['Your stomach hurts.','stomach ache'],['You are not well.','ill'],['You want to eat something.','hungry']];return `<p class="hint">Read each description and choose the health expression.</p>${q.map((x,i)=>`<div class="qcard" style="margin:8px 0"><label>${x[0]}</label><select id="sy${i}"><option value="">Choose an expression</option>${q.map(y=>y[1]).sort(()=>Math.random()-.5).map(y=>`<option>${y}</option>`).join('')}</select></div>`).join('')}<div class="feedback" id="syfb"></div><button class="checkbtn" onclick="checkMapped('sy',${JSON.stringify(q.map(x=>x[1]))},'syfb')">Check ✓</button>`}
+function checkReading29(){let ans=['Sue','Tom','Because he was happy to see Sue.','The nurse','In bed','Tom','At one o’clock'];let n=0;ans.forEach((x,i)=>{let e=document.getElementById('ar'+i),v=e.value.trim().toLowerCase();let ok=(i===0?v.includes('sue'):i===1?v.includes('tom'):i===2?(v.includes('see sue')||v.includes('happy')):i===3?v.includes('nurse'):i===4?(v.includes('bed')):i===5?v.includes('tom'): (v.includes('one')||v.includes('1')));if(ok)n++;e.style.borderColor=ok?'#43c47c':'#f18a9a'});feedback('arfb',`${n}/7 correct. Check the reading again for details.`);if(n===7)award(2)}
+function weekendTask(){let q=[['But last weekend was','terrible','great','exciting'],['On Saturday morning I was','more than tired','very hungry','at school'],['I didn’t want to','go out','eat lunch','watch TV']];return `<p class="hint">Choose the best words to complete the story.</p>${q.map((x,i)=>`<div class="qcard" style="margin:8px 0"><label>${x[0]} ...</label><select id="wk${i}"><option value="">Choose</option>${x.slice(1).map(y=>`<option>${y}</option>`).join('')}</select></div>`).join('')}<div class="feedback" id="wkfb"></div><button class="checkbtn" onclick="checkMapped('wk',['terrible','more than tired','go out'],'wkfb')">Check ✓</button>`}
+function becauseTask(){let q=[['I stayed at home','I was ill'],['She went to bed early','she was tired'],['He drank some water','he was thirsty'],['They went to the doctor','they had a stomach ache'],['We didn’t go swimming','it was cold'],['I took an umbrella','it was raining']];return `<p class="hint">Choose the correct ending to complete each sentence with because.</p>${q.map((x,i)=>`<div class="qcard" style="margin:8px 0"><label>${x[0]} because ...</label><select id="bc${i}"><option value="">Choose an ending</option>${q.map(y=>y[1]).sort(()=>Math.random()-.5).map(y=>`<option>${y}</option>`).join('')}</select></div>`).join('')}<div class="feedback" id="bcfb"></div><button class="checkbtn" onclick="checkMapped('bc',${JSON.stringify(q.map(x=>x[1]))},'bcfb')">Check ✓</button>`}
+function questionsTask(){let q=[['you / go / to school / yesterday','Did you go to school yesterday?'],['she / see / the doctor','Did she see the doctor?'],['what / he / eat / for lunch','What did he eat for lunch?'],['where / they / go / last weekend','Where did they go last weekend?'],['you / have / a headache','Did you have a headache?'],['when / Stella / take / the medicine','When did Stella take the medicine?']];return `<p class="hint">Put the words in the correct order. Write a complete question.</p>${q.map((x,i)=>`<div class="qcard" style="margin:8px 0"><label>${x[0].split(' / ').join(' • ')}</label><input id="qq${i}" type="text" placeholder="Write the question"></div>`).join('')}<div class="feedback" id="qqfb"></div><button class="checkbtn" onclick="checkInputs('qq',${JSON.stringify(q.map(x=>x[1]))},'qqfb')">Check questions ✓</button>`}
+function sentenceStarters(){let a=['When I was ill, ...','Last weekend, I ...','Yesterday, my best friend ...','I felt happy because ...','At the hospital, ...','If I could have any dream job, ...'];return `<p class="hint">Finish each sentence with your own idea.</p>${a.map((x,i)=>`<div class="qcard" style="margin:8px 0"><label>${x}</label><input type="text" placeholder="Continue the sentence..."></div>`).join('')}`}
+function yesterdayTable(){
+let rows=[
+{name:'',fixed:false,pos:'went to a party',neg:"didn't go to the cinema"},
+{name:'',fixed:false,pos:'',neg:''},
+{name:'Jack',fixed:true,pos:'',neg:''},
+{name:'Susan',fixed:true,pos:'',neg:''},
+{name:'',fixed:false,pos:'',neg:"didn't see his friends"}
+];
+return `<p class="hint">Complete the table. The example information is already in place. Add the missing names and complete the other details.</p>
+<div class="tablewrap bright-table"><table><tr><th>👧🧒 Name</th><th>🌞 Yesterday • positive (+)</th><th>🌙 Yesterday • negative (−)</th></tr>
+${rows.map((r,i)=>`<tr><td>${r.fixed?`<strong class="fixedname">${r.name}</strong>`:`<input id="yname${i}" aria-label="Name ${i+1}" placeholder="Write a name">`}</td><td>${r.pos?`<strong class="table-answer">${r.pos}</strong>`:`<input id="ytp${i}" placeholder="What did they do?">`}</td><td>${r.neg?`<strong class="table-answer">${r.neg}</strong>`:`<input id="ytn${i}" placeholder="What didn’t they do?">`}</td></tr>`).join('')}</table></div>
+<p class="hint">Use the Past Simple to complete the empty cells.</p><div class="feedback" id="ytfb">Your table is ready to complete ✨</div>
+<button class="checkbtn" onclick="checkYesterdayTable()">Check table ✓</button>`}
+
+function checkYesterdayTable(){
+let fields=[];
+for(let i=0;i<5;i++){
+['yname','ytp','ytn'].forEach(prefix=>{let e=document.getElementById(prefix+i);if(e)fields.push(e)});
+}
+let filled=0;fields.forEach(e=>{let ok=!!e.value.trim();if(ok)filled++;e.style.borderColor=ok?'#43c47c':'#f18a9a'});
+feedback('ytfb',`${filled}/${fields.length} empty cells completed. ${filled===fields.length?'Excellent work! 🌟':'Complete the remaining cells.'}`);
+if(filled===fields.length)award(2)
+}
+function foodSongTask(){let q=[['Did you eat ...?','🌭',['sausages','lemonade','water'],'sausages'],['Did you drink ...?','🥤',['water','burger','chocolate'],'water'],['Did you eat ...?','🍫',['chocolate','juice','nuts'],'chocolate'],['Did you eat ...?','🍦',['ice cream','lemonade','fruit'],'ice cream'],['Did you eat ...?','🍔',['burgers','water','milk'],'burgers'],['Did you eat ...?','🍌',['banana','juice','party'],'banana']];return `<p class="hint">Look at the picture clue and choose the correct word from three options. The options are mixed.</p><div class="grid3">${q.map((x,i)=>`<div class="qcard"><div style="font-size:40px">${x[1]}</div><b>${x[0]}</b><select id="fs${i}"><option value="">Choose a word</option>${x[2].sort(()=>Math.random()-.5).map(y=>`<option>${y}</option>`).join('')}</select></div>`).join('')}</div><div class="feedback" id="fsfb"></div><button class="checkbtn" onclick="checkMapped('fs',${JSON.stringify(q.map(x=>x[3]))},'fsfb')">Check answers ✓</button>`}
+function categoryTask(){let words=['chicken','cousin','burger','teacher','mum','milk','school','lemonade','hospital','banana','cinema','juice','park','water','nurse','apple'];let boxes=['Places','People','Food','Drink'];let html=`<p class="hint">Drag each word into the correct box. On a touch screen, you can tap a word and then tap a category.</p><div class="chips" id="wordbank">${words.sort(()=>Math.random()-.5).map(w=>`<span class="chip" draggable="true" data-word="${w}" onclick="tapWord(this)" ondragstart="dragStart(event)">${w}</span>`).join('')}</div><div class="dropgrid">${boxes.map(b=>`<div class="dropbox" data-cat="${b}" ondragover="event.preventDefault();this.classList.add('over')" ondragleave="this.classList.remove('over')" ondrop="dropWord(event,'${b}')"><strong>${b}</strong><div class="inside"></div></div>`).join('')}</div><div class="feedback" id="catfb"></div><button class="checkbtn" onclick="checkCategories()">Check groups ✓</button>`;return html}
+let selectedChip=null;function tapWord(el){if(el.classList.contains('used'))return;document.querySelectorAll('.chip').forEach(x=>x.style.outline='');selectedChip=el;el.style.outline='3px solid #6e9fea';feedback('catfb','Now tap a category box.')}
+function dragStart(e){e.dataTransfer.setData('text/plain',e.target.dataset.word);selectedChip=e.target}
+function dropWord(e,cat){e.preventDefault();e.currentTarget.classList.remove('over');let word=e.dataTransfer?.getData('text/plain')||selectedChip?.dataset.word;if(word)placeWord(word,cat)}
+function placeWord(word,cat){let el=document.querySelector(`.chip[data-word="${word}"]`);if(!el||el.classList.contains('used'))return;let box=document.querySelector(`.dropbox[data-cat="${cat}"] .inside`);let tag=document.createElement('span');tag.className='droptag';tag.textContent=word;tag.dataset.word=word;box.appendChild(tag);el.classList.add('used');el.style.outline='';selectedChip=null}
+document.addEventListener('click',e=>{let box=e.target.closest('.dropbox');if(box&&selectedChip)placeWord(selectedChip.dataset.word,box.dataset.cat)});
+function checkCategories(){let map={chicken:'Food',cousin:'People',burger:'Food',teacher:'People',mum:'People',milk:'Drink',school:'Places',lemonade:'Drink',hospital:'Places',banana:'Food',cinema:'Places',juice:'Drink',park:'Places',water:'Drink',nurse:'People',apple:'Food'};let n=0;document.querySelectorAll('.dropbox').forEach(b=>b.querySelectorAll('.droptag').forEach(t=>{if(map[t.dataset.word]===b.dataset.cat){n++;t.style.background='#c9f7d7'}else t.style.background='#ffd6df'}));feedback('catfb',`${n}/16 words in the correct groups.`);if(n===16)award(3)}
+function myDayTable(){return `<p class="hint">Write your own answers. What did you do in the morning, afternoon and evening?</p><div class="tablewrap"><table><tr><th>Activity</th><th>Morning</th><th>Afternoon</th><th>Evening</th></tr>${['Go (where?)','See (what / whom?)','Eat (what?)','Drink (what?)'].map((x,i)=>`<tr><th>${x}</th>${[0,1,2].map((_,j)=>`<td><input placeholder="I ..." /></td>`).join('')}</tr>`).join('')}</table></div>`}
+function riddlesTask(){
+let r=[
+['I am yellow and monkeys like me. What am I?','banana',['banana','apple','orange']],
+['I am round, often red or green, and I grow on a tree.','apple',['apple','pear','lemon']],
+['I am made with bread and you can put cheese and meat inside.','burger',['burger','sausage','chicken']],
+['I come from a chicken and people often eat me for breakfast.','egg',['egg','nuts','chips']],
+['I am small, crunchy and can be salty.','nuts',['nuts','fruit','chocolate']],
+['I am long, made of meat and often served with potatoes.','sausage',['sausage','burger','chicken']]
+];
+return `<p class="hint">Read each riddle and choose the correct food from three options.</p><div class="grid2">${r.map((x,i)=>`<div class="riddle"><b>🌟 Riddle ${i+1}</b><p>${x[0]}</p><select id="ri${i}"><option value="">Choose a food</option>${x[2].sort(()=>Math.random()-.5).map(y=>`<option>${y}</option>`).join('')}</select></div>`).join('')}</div><div class="feedback" id="rifb"></div><button class="checkbtn" onclick="checkMapped('ri',${JSON.stringify(r.map(x=>x[1]))},'rifb')">Check riddles ✓</button>`
+}
+function bvTask(){let q=[['_ear',['b','v'],'bear'],['_et',['b','v'],'vet'],['_ery',['b','v'],'very'],['_oy',['b','v'],'boy'],['_ird',['b','v'],'bird'],['_ideo',['b','v'],'video'],['_an',['b','v'],'van'],['_est',['b','v'],'vest']];return `<p class="hint">Choose B or V to complete each word. Then write two more B words and two V words.</p><div class="grid3">${q.map((x,i)=>`<div class="qcard"><label>${x[0]}</label><select id="bv${i}"><option value="">?</option>${x[1].map(y=>`<option>${y}</option>`).join('')}</select></div>`).join('')}</div><div class="grid2" style="margin-top:10px"><div class="qcard"><label>Two words with B</label><input placeholder="B word 1"><input placeholder="B word 2" style="margin-top:6px"></div><div class="qcard"><label>Two words with V</label><input placeholder="V word 1"><input placeholder="V word 2" style="margin-top:6px"></div></div><div class="feedback" id="bvfb"></div><button class="checkbtn" onclick="checkMapped('bv',['b','v','v','b','b','v','v','v'],'bvfb')">Check spelling ✓</button>`}
+function drawingTask(){
+return `<div class="drawing-instructions"><h2>✏️ Draw things that start with the letters B and V!</h2><p>Draw your ideas in the white space.</p></div>
+<div class="drawing-toolbar"><button type="button" id="pencilBtn" class="drawtool active" onclick="setDrawTool('pencil')">✏️ Pencil</button><button type="button" id="eraserBtn" class="drawtool" onclick="setDrawTool('eraser')">🧽 Eraser</button><label class="colorpick">Color <input id="drawColor" type="color" value="#2457d6"></label><label class="widthpick">Size <input id="drawWidth" type="range" min="2" max="18" value="5"></label><button type="button" class="drawtool clear" onclick="clearDrawing()">🗑 Clear</button></div>
+<div class="draw-canvas-wrap"><div class="draw-labels"><span>B</span><span>V</span></div><canvas id="drawingCanvas" width="1600" height="900" aria-label="Drawing area for words beginning with B and V"></canvas><div class="draw-divider"></div></div>
+`
+}
+let drawMode='pencil',drawingActive=false,lastDrawPoint=null;
+function setDrawTool(mode){
+drawMode=mode;
+document.getElementById('pencilBtn')?.classList.toggle('active',mode==='pencil');
+document.getElementById('eraserBtn')?.classList.toggle('active',mode==='eraser');
+}
+function initDrawingPad(){
+let canvas=document.getElementById('drawingCanvas');if(!canvas)return;
+let ctx=canvas.getContext('2d');ctx.lineCap='round';ctx.lineJoin='round';
+ctx.fillStyle='#ffffff';ctx.fillRect(0,0,canvas.width,canvas.height);
+const point=e=>{let r=canvas.getBoundingClientRect();return {x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height}};
+canvas.onpointerdown=e=>{drawingActive=true;lastDrawPoint=point(e);canvas.setPointerCapture(e.pointerId)};
+canvas.onpointermove=e=>{if(!drawingActive)return;let p=point(e);ctx.beginPath();ctx.moveTo(lastDrawPoint.x,lastDrawPoint.y);ctx.lineTo(p.x,p.y);ctx.strokeStyle=drawMode==='eraser'?'#ffffff':(document.getElementById('drawColor')?.value||'#2457d6');ctx.lineWidth=drawMode==='eraser'?36:Number(document.getElementById('drawWidth')?.value||5)*3;ctx.stroke();lastDrawPoint=p};
+canvas.onpointerup=canvas.onpointercancel=()=>{drawingActive=false;lastDrawPoint=null};
+}
+function clearDrawing(){let c=document.getElementById('drawingCanvas');if(c){let x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height)}}
+function bvTrueFalse(){let q=[['The word “bear” begins with B.','True'],['The word “van” begins with B.','False'],['The word “very” begins with V.','True'],['The word “bird” begins with V.','False'],['The word “video” begins with V.','True']];return q.map((x,i)=>`<div class="qcard" style="margin:8px 0"><label>${x[0]}</label><select id="bt${i}"><option value="">Choose</option><option>True</option><option>False</option></select></div>`).join('')+`<div class="feedback" id="btfb"></div><button class="checkbtn" onclick="checkMapped('bt',${JSON.stringify(q.map(x=>x[1]))},'btfb')">Check ✓</button>`}
+function storyOrderTask(){
+let a=['Lock hears that Nick Motors is back in town.','Key goes to the hospital shop and sees a man with black hair and a big nose.','Lock and Key go to catch Nick Motors.','They hurry into the hospital before he runs away.','They discover that the man is a doctor, not Nick Motors.','Nick Motors is outside and takes their motorbike.'];
+let shuffled=a.map((text,original)=>({text,original}));
+for(let i=shuffled.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];}
+return `<p class="hint">The story cards are mixed up. Move them up and down with the arrows to put the events in the correct order.</p><div id="storyList">${shuffled.map(x=>`<div class="storyline storycard" data-original="${x.original}" draggable="true"><span class="storytext">${x.text}</span><span class="movebuttons"><button type="button" onclick="moveStory(this,-1)" aria-label="Move up">▲</button><button type="button" onclick="moveStory(this,1)" aria-label="Move down">▼</button></span></div>`).join('')}</div><div class="feedback" id="sofb"></div><button class="checkbtn" type="button" onclick="checkStoryOrder()">Check story order ✓</button>`}
+function moveStory(btn,dir){let row=btn.closest('.storycard'),list=row.parentElement;if(dir<0&&row.previousElementSibling)list.insertBefore(row,row.previousElementSibling);if(dir>0&&row.nextElementSibling)list.insertBefore(row.nextElementSibling,row)}
+function checkStoryOrder(){let rows=[...document.querySelectorAll('#storyList .storycard')],n=0;rows.forEach((r,i)=>{let ok=Number(r.dataset.original)===i;if(ok)n++;r.style.borderColor=ok?'#43c47c':'#f18a9a'});feedback('sofb',`${n}/6 story events in the correct place. ${n===6?'Brilliant! 🏆':'Move the cards and try again.'}`);if(n===6)award(2)}
+function storyQuizTask(){
+let q=[
+['Who is back in town?',['Nick Motors','Aunt Emma','a doctor'],'Nick Motors'],
+['Why did Key go to the hospital?',['To see Aunt Emma','To buy a motorbike','To see a teacher'],'To see Aunt Emma'],
+['Who was the man in the hospital shop?',['A doctor','Nick Motors','Lock'],'A doctor'],
+['Where is Nick Motors at the end?',['Outside in the street','Inside the hospital','At school'],'Outside in the street']
+];
+return `<p class="hint">Choose the correct answer for each question.</p>`+q.map((x,i)=>`<div class="qcard" style="margin:8px 0"><label>${i+1}. ${x[0]}</label><select id="sq${i}"><option value="">Choose an answer</option>${x[1].map(y=>`<option>${y}</option>`).join('')}</select></div>`).join('')+`<div class="feedback" id="sqfb"></div><button class="checkbtn" type="button" onclick="checkStoryUnderstanding()">Check understanding ✓</button>`
+}
+function checkStoryUnderstanding(){
+let answers=['Nick Motors','To see Aunt Emma','A doctor','Outside in the street'],n=0;
+answers.forEach((answer,i)=>{let el=document.getElementById('sq'+i);let ok=!!el&&el.value===answer;if(ok)n++;if(el)el.style.borderColor=ok?'#43c47c':'#f18a9a';});
+feedback('sqfb',`${n}/4 correct. ${n===4?'Excellent detective work! 🏆':'Check the story and try again.'}`);
+if(n===4)award(2)
+}
+function jobsGuessTask(){let q=[['I create computer games. I need imagination and computer skills.','game designer',['game designer','dancer','racing car driver']],['I move to music and perform on a stage. I need to be fit.','dancer',['dancer','doctor','game designer']],['I drive very fast cars in races. I need to be brave.','racing car driver',['racing car driver','teacher','dancer']]];return q.map((x,i)=>`<div class="qcard" style="margin:8px 0"><label>${x[0]}</label><select id="jg${i}"><option value="">Which job?</option>${x[2].map(y=>`<option>${y}</option>`).join('')}</select></div>`).join('')+`<div class="feedback" id="jgfb"></div><button class="checkbtn" onclick="checkMapped('jg',${JSON.stringify(q.map(x=>x[1]))},'jgfb')">Check jobs ✓</button>`}
+function contractionsTask(){
+let items=[
+{sentence:'I am a video designer.',pronoun:'I',contraction:"I'm"},
+{sentence:'They are a lot of fun to create.',pronoun:'They',contraction:"They're"},
+{sentence:'We are all friends in my band.',pronoun:'We',contraction:"We're"},
+{sentence:'It is fun when we play together.',pronoun:'It',contraction:"It's"}
+];
+return `<p class="hint">Read each sentence. Choose the pronoun and write its contraction.</p><div class="contraction-list">${items.map((x,i)=>`<div class="qcard contraction-card"><div class="contraction-sentence">${i+1}. ${x.sentence}</div><div class="contraction-controls"><label>Pronoun <select id="cp${i}"><option value="">Circle the pronoun</option>${['I','They','We','It'].map(v=>`<option>${v}</option>`).join('')}</select></label><label>Contraction <input id="cc${i}" placeholder="Write the short form"></label></div></div>`).join('')}</div><div class="feedback" id="confb"></div><button class="checkbtn" onclick="checkContractions()">Check answers ✓</button>`
+}
+function checkContractions(){
+let answers=[['I',"I'm"],['They',"They're"],['We',"We're"],['It',"It's"]];let n=0;
+answers.forEach((a,i)=>{let p=document.getElementById('cp'+i),c=document.getElementById('cc'+i);let pOk=!!p&&p.value===a[0],cOk=!!c&&c.value.trim().toLowerCase().replace(/[’]/g,"'")===a[1].toLowerCase();if(pOk)n++;if(cOk)n++;if(p)p.style.borderColor=pOk?'#43c47c':'#f18a9a';if(c)c.style.borderColor=cOk?'#43c47c':'#f18a9a';});
+feedback('confb',`${n}/8 correct. ${n===8?'Excellent! 🌟':'Check the pronouns and contractions again.'}`);if(n===8)award(2)
+}
+function dreamPlanTask(){return `<p class="hint">Read the example about Joaquin. Then make notes about your own dream job.</p><div class="tablewrap bright-table dream-table"><table>
+<tr><th>📝 Plan</th><th>🎵 Joaquin’s dream job</th><th>🌟 Your dream job</th></tr>
+<tr><th>Job title</th><td><strong class="example-answer">professional musician</strong></td><td><input placeholder="e.g. musician"></td></tr>
+<tr><th>Description</th><td>He is a drummer in a band and sings.</td><td><textarea placeholder="What does this person do?"></textarea></td></tr>
+<tr><th>Training</th><td>He took drum lessons last year.</td><td><textarea placeholder="What training do you need?"></textarea></td></tr>
+<tr><th>What makes the job fun?</th><td>Playing with his friends; it’s an exciting feeling.</td><td><textarea placeholder="Why is this job fun?"></textarea></td></tr>
+</table></div><p class="hint">Use your notes to write your blog entry below.</p>`}
+function dreamBlogChecklist(){return `<p class="hint">Check your blog before you finish.</p><div class="checklist">${['I gave my blog a title.','I described the job.','I used contractions.','I said what training I need.','I explained what makes the job fun.','I added my personal blog name.'].map(x=>`<label class="checkline"><input type="checkbox"> ${x}</label>`).join('')}</div>`}
+function dreamBlogTask(){return `<p class="hint">Write a blog entry about your dream job. Use these helpful words and phrases.</p><div class="chips"><span class="chip">creative</span><span class="chip">imaginative</span><span class="chip">brave</span><span class="chip">fit and healthy</span><span class="chip">help people</span><span class="chip">design games</span><span class="chip">work outdoors</span><span class="chip">work with a team</span><span class="chip">I would like to…</span><span class="chip">I think this job is fun because…</span></div><textarea style="min-height:190px" placeholder="My dream job is ..."></textarea>`}
+function dreamTickTask(){
+let q=[
+['Joaquin wants to be…',['a professional musician','a video game designer'],'a professional musician'],
+['He studied…',['drums','singing'],'drums'],
+['He thinks playing music with his friends is…',['exciting','hard work'],'exciting'],
+['He…',['travels all over the world','wants to travel all over the world'],'wants to travel all over the world']
+];
+return `<p class="hint">Read the blog and choose the correct option for each sentence.</p>${q.map((x,i)=>`<div class="qcard" style="margin:9px 0"><label>${i+1}. ${x[0]}</label><div class="grid2">${x[1].map((v,j)=>`<label class="optioncard"><input type="radio" name="dt${i}" value="${v}"> ${v}</label>`).join('')}</div></div>`).join('')}<div class="feedback" id="dtfb"></div><button class="checkbtn" onclick="checkDreamTick()">Check options ✓</button>`
+}
+function checkDreamTick(){
+let answers=['a professional musician','drums','exciting','wants to travel all over the world'],n=0;
+answers.forEach((x,i)=>{let e=document.querySelector(`input[name="dt${i}"]:checked`);if(e&&e.value===x)n++;});
+feedback('dtfb',`${n}/4 correct. ${n===4?'Excellent reading! 🌟':'Read Joaquin’s blog again and try once more.'}`);
+if(n===4)award(2)
+}
+function reviewBuildTask(){let q=[['Mary','had','a terrible cough.'],['Jim',"didn't go",'to the doctor.'],['Stella','was','at home.'],['The children','went','to the hospital.'],['I','drank','some water.']];return `<p class="hint">Build each sentence by choosing the three parts in the correct order.</p>${q.map((x,i)=>`<div class="qcard" style="margin:8px 0"><label>Sentence ${i+1}</label><div class="grid3">${x.map((_,j)=>`<select id="rb${i}_${j}"><option value="">Part ${j+1}</option>${q[i].slice().sort(()=>Math.random()-.5).map(y=>`<option>${y}</option>`).join('')}</select>`).join('')}</div></div>`).join('')}<div class="feedback" id="rbfb"></div><button class="checkbtn" onclick="checkReview()">Check sentences ✓</button>`}
+function checkReview(){let n=0,all=0;let q=[['Mary','had','a terrible cough.'],['Jim',"didn't go",'to the doctor.'],['Stella','was','at home.'],['The children','went','to the hospital.'],['I','drank','some water.']];q.forEach((x,i)=>x.forEach((v,j)=>{all++;let e=document.getElementById(`rb${i}_${j}`);let ok=e.value===v;if(ok)n++;e.style.borderColor=ok?'#43c47c':'#f18a9a'}));feedback('rbfb',`${n}/${all} parts correct.`);if(n===all)award(3)}
+function render(){let html='';if(current===0){html=`<section class="screen active"><div class="panel hero"><div><div class="eyebrow">KIDS BOX 4 • UNIT 3</div><h1>Health Matters!</h1><p>Welcome to a bright English adventure! Explore the book pages, listen to the tracks, solve health mysteries and collect stars.</p><p>🩺 Learn about health • 🧩 Solve puzzles • ✍️ Write your own ideas</p><button class="btn green" onclick="go(1)">Start Mission 🚀</button></div><div class="heroArt">🩺 💊 🩹 🫧<br>🍎 💧 ❤️<small>Healthy minds, happy learning!</small></div></div></section>`}
+else if(current===1){html=`<section class="screen active"><div class="panel warmup-panel"><div class="eyebrow">Warm-up • Choose your mood</div><h1>How are you today?</h1><p>Choose the face that shows how you feel today.</p><div class="moodgrid">${[['😊','Happy'],['😢','Sad'],['😴','Tired'],['🤩','Excited'],['🤒','Not very well'],['😌','Calm']].map(x=>`<button class="mood" onclick="this.parentNode.querySelectorAll('.mood').forEach(b=>b.classList.remove('selected'));this.classList.add('selected')"><span class="emoji">${x[0]}</span>${x[1]}</button>`).join('')}</div><div class="feedback" id="moodfb"></div><button class="btn green" onclick="if(document.querySelector('.mood.selected')){award();go(2)}else feedback('moodfb','Choose your mood first!')">Continue ✓</button></div></section>`}
+else if(current===2){html=`<section class="screen active"><div class="panel"><div class="eyebrow">Vocabulary Quest • Health words</div><h1>Health Word Garden 🌼</h1><p>Tap a card to hear how the English word sounds.</p><div class="wordcards">${[['headache','🤕'],['sore throat','🗣️'],['runny nose','🤧'],['sneeze','💨'],['cough','😷'],['temperature','🌡️'],['toothache','🦷'],['stomach ache','🤢']].map(x=>`<button class="wordcard speakcard" onclick="speakWord('${x[0]}')"><div style="font-size:38px">${x[1]}</div><b>${x[0]}</b><span>🔊 Tap to listen</span></button>`).join('')}</div><p class="hint" id="pronunciationHint">Listen and repeat each word.</p><button class="btn green" onclick="go(3)">Let’s start! 🌱</button></div></section>`}
+else if(current>=3&&current<3+FLOW.length){let item=FLOW[current-3];if(item.type==='page'){let p=P[item.p];html=`<section class="screen active">${pageBlock(p,item.p)}</section>`}else{html=`<section class="screen active"><div class="pagewrap"><div class="pagehead"><strong>${item.title} <span class="slide-count">• Slide ${current+1}/23</span></strong></div><div class="taskarea standalone-tasks">${item.body}</div></div></section>`}}
+else{html=`<section class="screen active"><div class="panel" style="text-align:center"><div style="font-size:70px">🏆🌟🎉</div><h1>Unit 3 Complete!</h1><p>You finished Health Matters. Great work!</p><h2>Your stars: ${score} ⭐</h2><div class="wordwall-panel"><h2>🎮 Wordwall Games</h2><p>Practise Unit 3 with these extra games.</p><a class="wordwall-link" href="https://wordwall.net/resource/69904246/english/kids-box-4-unit-3-past-simple-short-answers" target="_blank" rel="noopener">🗣️ Past Simple • Short Answers <span>Open game ↗</span></a><a class="wordwall-link" href="https://wordwall.net/resource/101789992/kids-box-4-unit-3" target="_blank" rel="noopener">💚 Kids Box 4 • Unit 3 <span>Open game ↗</span></a><a class="wordwall-link" href="https://wordwall.net/resource/64507489/%D0%B0%D0%BD%D0%B3%D0%BB%D1%96%D0%B9%D1%81%D1%8C%D0%BA%D0%B0-%D0%BC%D0%BE%D0%B2%D0%B0/kids" target="_blank" rel="noopener">🔤 English • Kids <span>Open game ↗</span></a></div><button class="btn green" onclick="go(0)">Play again ↻</button></div></section>`}
+main.innerHTML=html;if(document.getElementById('drawingCanvas'))initDrawingPad();document.getElementById('bar').style.width=((current+1)/(3+FLOW.length+1)*100)+'%';document.getElementById('back').style.visibility=current===0?'hidden':'visible';document.getElementById('next').style.display=current===3+FLOW.length?'none':'block';main.scrollTop=0}
+function changeZoom(d){zoom=Math.max(.6,Math.min(2.3,zoom+d));let im=document.getElementById('pageimg');if(im)im.style.transform=`scale(${zoom})`}
+function resetZoom(){zoom=1;let im=document.getElementById('pageimg');if(im)im.style.transform='scale(1)'}
+function openVideo(key){let v=document.getElementById('videoPlayer');v.src=A['video_'+key];document.getElementById('videoModal').classList.add('open');v.play().catch(()=>{})}
+function closeVideo(){let v=document.getElementById('videoPlayer');v.pause();v.removeAttribute('src');v.load();document.getElementById('videoModal').classList.remove('open')}
+document.getElementById('closeVideo').onclick=closeVideo;document.getElementById('videoModal').addEventListener('click',e=>{if(e.target.id==='videoModal')closeVideo()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeVideo()});
+function go(n){current=Math.max(0,Math.min(3+FLOW.length,n));render()}
+document.getElementById('back').onclick=()=>go(current-1);document.getElementById('next').onclick=()=>go(current+1);render();
+</script></body></html>

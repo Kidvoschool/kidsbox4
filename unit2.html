@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Kids Box 4 • Unit 2 Good Sports • Activities under each page</title>
+<style>
+:root{--navy:#17345e;--blue:#35a8f4;--cyan:#67d9e9;--yellow:#ffd84d;--pink:#ff83b8;--green:#72d94e;--purple:#aa8af4}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,"Segoe UI",sans-serif;color:var(--navy);background:linear-gradient(135deg,#a9e9ff,#e7faff 45%,#fff0c7);min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.28;background-image:radial-gradient(#fff 2px,transparent 2px);background-size:28px 28px}
+header{position:sticky;top:0;z-index:20;padding:12px 4vw;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);box-shadow:0 4px 18px #3a8bc522;display:flex;align-items:center;gap:16px}
+.logo{font-weight:1000;font-size:clamp(20px,3vw,32px);color:#159b55;text-shadow:2px 3px 0 #d5ff74}.pill{margin-left:auto;background:#fff1a6;border:2px solid #ffd44c;border-radius:999px;padding:8px 15px;font-weight:900}
+.progress{height:10px;background:#d9efff;border-radius:20px;overflow:hidden;max-width:220px;flex:1}.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#31b8ff,#7fe05b);transition:width .3s}
+main{max-width:1200px;margin:22px auto;padding:0 18px 40px}.screen{display:none;animation:pop .35s ease}.screen.active{display:block}@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.panel{background:#fff;border:3px solid #c8ecff;border-radius:30px;padding:clamp(18px,3vw,32px);box-shadow:0 16px 35px #287db52b}
+h1{font-size:clamp(34px,6vw,64px);line-height:1;margin:8px 0 14px;color:#168bca;text-shadow:2px 3px #c9f6ff}h2{font-size:clamp(24px,3vw,34px);margin:5px 0 14px}.sub{font-size:18px;color:#53708e;font-weight:700}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:center}.hero-art{font-size:clamp(70px,13vw,150px);text-align:center;background:linear-gradient(140deg,#b8f4ff,#fff0a8,#ffd9ee);border-radius:28px;padding:22px}
+.btn{border:0;border-radius:18px;padding:13px 22px;font-size:17px;font-weight:900;color:white;background:linear-gradient(#55c2ff,#238be9);box-shadow:0 6px 0 #1768bd,0 10px 18px #348bd544;cursor:pointer;transition:.15s;touch-action:manipulation}.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #1768bd}.btn.green{background:linear-gradient(#8be75d,#36b85c);box-shadow:0 6px 0 #238b45}.btn.pink{background:linear-gradient(#ff9dc9,#ee579b);box-shadow:0 6px 0 #bd3674}.btn.yellow{background:linear-gradient(#ffe77a,#f4b92d);box-shadow:0 6px 0 #c98c14;color:#694600}
+.word-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0}.word-card{border:3px solid white;border-radius:22px;padding:18px 10px;text-align:center;font-size:clamp(17px,2vw,22px);font-weight:1000;box-shadow:0 7px 15px #366b9c22;cursor:pointer;transition:.15s;min-height:110px}.word-card:hover{transform:translateY(-4px) rotate(-1deg)}.word-card small{display:block;font-size:30px;margin-bottom:7px}.c1{background:#fff0a7}.c2{background:#d8f8c8}.c3{background:#e6dcff}.c4{background:#ffd9eb}.c5{background:#c9f3ff}.c6{background:#ffe0c4}
+.question{font-size:clamp(21px,3vw,29px);font-weight:950;margin:18px 0}.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.choice{padding:16px;border:3px solid #d9efff;border-radius:18px;background:#fff;font-size:20px;font-weight:900;color:var(--navy);cursor:pointer;box-shadow:0 5px 0 #c5e6f7}.choice.correct{background:#d9ffd0;border-color:#64cb55}.choice.wrong{background:#ffe0e5;border-color:#ff8095}.feedback{min-height:34px;font-weight:900;font-size:18px;margin:10px 0}.actions{display:flex;gap:12px;justify-content:space-between;align-items:center;margin-top:22px;flex-wrap:wrap}.badge{display:inline-flex;gap:8px;align-items:center;background:#fff3ad;border:2px solid #ffd84d;border-radius:999px;padding:8px 14px;font-weight:950}
+.book-screen .screen-top{display:flex;align-items:center;justify-content:space-between;margin:0 0 12px}.tag{background:#a9f17c;color:#176b3a;padding:9px 17px;border-radius:999px;font-weight:1000;border:2px solid #fff}.tiny{font-weight:900;color:#4b8fb7}.book-wrap{background:#fff;border:4px solid white;border-radius:20px;box-shadow:0 14px 32px #1a5b8830;overflow:auto;text-align:center}.book-page{display:block;width:100%;height:auto;object-fit:contain}.media-row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.media-btn{border:0;border-radius:999px;padding:12px 17px;color:white;font-weight:900;cursor:pointer}.audio-btn{background:linear-gradient(90deg,#38b7ff,#287de2);box-shadow:0 4px 0 #155cb1}.video-btn{background:linear-gradient(90deg,#ff6c9e,#e94373);box-shadow:0 4px 0 #b52e5a}
+input.answer{font-size:22px;padding:13px 16px;border:3px solid #bfe8ff;border-radius:16px;width:min(100%,360px);font-weight:800;color:#17345e}.modal{display:none;position:fixed;inset:0;background:#071b35e8;z-index:50;align-items:center;justify-content:center;padding:20px}.modal.open{display:flex}.modal-box{width:min(100%,1000px);background:#fff;border-radius:22px;padding:12px;position:relative}.modal video{width:100%;max-height:78vh;background:#000;border-radius:14px}.close{position:absolute;right:10px;top:10px;border:0;border-radius:50%;background:#ff5b84;color:#fff;width:42px;height:42px;font-size:22px;font-weight:900;z-index:2;cursor:pointer}
+footer{position:fixed;bottom:0;left:0;right:0;z-index:15;background:#ffffffed;border-top:1px solid #ccecff;padding:10px max(18px,calc((100vw - 1160px)/2));display:flex;justify-content:space-between;align-items:center;gap:10px}.navbtn{border:0;border-radius:14px;padding:10px 17px;font-weight:950;background:#e3f5ff;color:#17649b;cursor:pointer}.navbtn.next{background:#35a8f4;color:white}.navbtn:disabled{opacity:.35;cursor:not-allowed}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.word-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.choices{grid-template-columns:1fr}header{gap:8px}.progress{max-width:90px}footer{padding:9px 12px}.navbtn{padding:10px 13px}.book-page{width:100%;min-width:0}}
+
+/* Image zoom controls */
+.book-wrap{position:relative}
+.zoom-tools{position:sticky;top:8px;z-index:5;display:flex;justify-content:flex-end;gap:7px;padding:8px 10px;margin-bottom:-44px;pointer-events:none}
+.zoom-tools button{pointer-events:auto;border:0;border-radius:12px;background:#17345e;color:#fff;font-size:20px;font-weight:900;width:38px;height:36px;cursor:pointer;box-shadow:0 3px 8px #17345e44}
+.zoom-tools .zoom-reset{font-size:12px;width:auto;padding:0 10px;background:#fff;color:#17345e;border:2px solid #bfe8ff}
+.book-page{transition:width .15s ease;max-width:none}
+.audio-seek{display:flex;align-items:center;gap:9px;flex:1 1 260px;min-width:min(100%,260px);background:#eef9ff;border:2px solid #c6ebff;border-radius:16px;padding:8px 12px;color:#17345e;font-weight:800}
+.audio-seek input{flex:1;min-width:50px;accent-color:#168bca;cursor:pointer}
+.audio-time{font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pair-game{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:22px 0}.pair-column{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start}.pair-column h3{grid-column:1/-1;margin:0 0 4px;font-size:20px}.pair-card{border:3px solid #d9efff;border-radius:20px;background:#fff;padding:14px 8px;min-height:105px;font-size:19px;font-weight:950;color:var(--navy);cursor:pointer;box-shadow:0 5px 0 #c5e6f7}.pair-card .emoji{display:block;font-size:38px;margin-bottom:5px}.pair-card.selected{border-color:#238be9;background:#e3f6ff;outline:3px solid #91dcff}.pair-card.matched{border-color:#64cb55;background:#e2ffd9;cursor:default;opacity:.85}.pair-card.wrong{border-color:#ff8095;background:#ffe0e5}@media(max-width:650px){.pair-game{grid-template-columns:1fr}.pair-column{grid-template-columns:repeat(2,minmax(0,1fr))}}#match .pair-card{display:flex;align-items:center;justify-content:center;min-height:112px}
+
+#match .pair-card{font-size:24px;text-transform:lowercase}
+
+.extra-screen{padding:24px 22px 90px;max-width:1100px;margin:0 auto}.extra-head{background:linear-gradient(120deg,#dff6ff,#fff4ce);border:2px solid #bde8ff;border-radius:24px;padding:20px;margin-bottom:18px}.extra-head h2{margin:4px 0 8px;color:#15558a}.extra-head p{margin:0;color:#456477}.extra-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}.extra-card{background:#fff;border:2px solid #dceefa;border-radius:20px;padding:16px;box-shadow:0 7px 18px rgba(42,112,160,.09)}.extra-card label{display:block;font-weight:700;color:#254d6c;margin-bottom:9px}.extra-card select,.extra-card input{width:100%;padding:11px;border:2px solid #c9e1f1;border-radius:12px;background:#f9fdff;font:inherit}.extra-check{margin-top:18px;padding:12px 24px;border:0;border-radius:14px;background:linear-gradient(#55c7f5,#268ee0);color:white;font-weight:800;cursor:pointer;box-shadow:0 4px 0 #176eb5}.extra-feedback{font-weight:700;margin:12px 0 0;min-height:24px}.extra-progress{font-size:13px;color:#5b7c91;margin-top:8px}.extra-screen .screen-top{margin-bottom:16px}
+
+
+.embedded-activity{max-width:1100px;margin:26px auto 8px;padding:22px 22px 26px;background:rgba(255,255,255,.96);border:3px solid #bde8ff;border-radius:26px;box-shadow:0 10px 24px #287db51a}.embedded-activity-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px;padding-bottom:10px;border-bottom:2px dashed #c7e8f8}.embedded-activity .extra-head{margin-top:0}.embedded-activity .task-panel{margin-top:14px}.embedded-activity .extra-grid{margin-top:12px}.embedded-activity .task-grid{margin-top:12px}.embedded-activity .extra-check{margin-top:14px}@media(max-width:650px){.embedded-activity{padding:14px;margin:18px 0;border-radius:18px}}
+
+.place-pic{display:block;width:112px;height:76px;object-fit:contain;margin:0 0 7px;border-radius:10px;background:#f7fbff;}
+.clue-list{line-height:1.5;padding-left:24px;}
+.clue-list li{margin:4px 0;}
+#clusterBank span[draggable="true"]{cursor:grab;touch-action:manipulation;}
+
+/* Premium animated sports warm-up */
+.premium-warmup{border-radius:28px;overflow:hidden}
+.pw-stage{min-height:760px;position:relative;overflow:hidden;border-radius:28px;background:linear-gradient(#78cff3 0 35%,#b9e99a 35% 63%,#e99a6b 63% 100%);padding:20px 12px 40px}
+.pw-sky{position:absolute;inset:0 0 62%;background:linear-gradient(#6bc7f3,#e0f8ff)}
+.pw-cloud{position:absolute;background:#fff;border-radius:40px;width:112px;height:30px;opacity:.9;animation:pwc 24s linear infinite}
+.pw-cloud:before,.pw-cloud:after{content:"";position:absolute;background:#fff;border-radius:50%;bottom:7px}
+.pw-cloud:before{width:42px;height:42px;left:16px}.pw-cloud:after{width:50px;height:50px;right:13px}
+.pw-c1{top:90px;left:-130px}.pw-c2{top:160px;left:65%;animation-delay:-12s}
+@keyframes pwc{to{transform:translateX(calc(100vw + 260px))}}
+.pw-fence{position:absolute;top:30%;left:0;right:0;height:16%;border-top:6px solid #fff9;border-bottom:6px solid #fff9;background:repeating-linear-gradient(90deg,transparent 0 46px,#fff9 48px 54px)}
+.pw-grass{position:absolute;top:46%;bottom:24%;left:0;right:0;background:linear-gradient(90deg,#91d87e,#c6ee9b,#8bd579)}
+.pw-track{position:absolute;bottom:-13%;left:-10%;width:120%;height:43%;border-radius:50% 50% 0 0;background:repeating-radial-gradient(ellipse at 50% 0%,#e88b65 0 38px,#fff5 40px 44px,#e88b65 46px 82px);border-top:9px solid #fff9}
+.pw-header{position:relative;z-index:2;text-align:center;color:white}
+.pw-brand{display:inline-flex;gap:10px;align-items:center;background:white;border:3px solid white;outline:3px solid #4389ce;border-radius:20px;padding:7px 17px;box-shadow:0 5px 0 #2863a4;font-weight:1000;font-size:clamp(18px,3vw,28px);color:#17417b}
+.pw-brand span{background:#ff5c9b;color:white;border-radius:10px;padding:4px 10px;font-size:.68em}
+.pw-header h1{margin:13px 0 5px;color:white;text-shadow:0 4px 0 #1c5796,2px 5px 5px #235;font-size:clamp(32px,5vw,54px)}
+.pw-header p{display:table;margin:0 auto;background:white;border-radius:30px;padding:8px 18px;color:#173c72;font-weight:900}
+.pw-game{position:relative;z-index:4;width:min(790px,94%);margin:20px auto 90px;background:#fffdf3;border:5px solid white;outline:3px dashed #80b9e8;border-radius:28px;padding:clamp(15px,2.5vw,25px);box-shadow:0 11px 0 #5d9fc3,0 18px 28px #2455;text-align:center}
+.pw-game h2{margin:0 0 6px;color:#17417b}.pw-game>p{margin:0 auto 16px;max-width:650px;color:#31577a;font-weight:700}
+.pw-columns{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,3vw,28px);max-width:650px;margin:auto}
+.pw-col h3{margin:0 0 8px;color:#1b5283}
+.pw-option{width:100%;margin:4px 0;border:3px solid #299bd0;background:linear-gradient(#e6f8ff,#9fe2fa);border-radius:18px;padding:10px 7px;min-height:46px;font-size:clamp(16px,2vw,21px);font-weight:900;color:#173c72;cursor:pointer;box-shadow:0 4px 0 #56a8ce;transition:.16s}
+.pw-col:nth-child(2) .pw-option{border-color:#e6a52c;background:linear-gradient(#fff7d8,#ffe18b);box-shadow:0 4px 0 #d8a13c}
+.pw-option.selected{outline:4px solid #ff6fae;transform:scale(1.025);background:#ffe0ef}
+.pw-option.done{background:linear-gradient(#c8f6df,#7fdfae)!important;border-color:#36a96e!important;box-shadow:0 4px 0 #369a67!important;cursor:default}
+.pw-option.wrong{animation:pww .25s}
+@keyframes pww{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.pw-feedback{min-height:28px;margin:13px 0 4px;font-weight:900;color:#24527c}
+.pw-reward{display:inline-block;background:#fff2b8;border:2px solid #f2c94c;border-radius:20px;padding:6px 15px;font-weight:900;color:#8b6412}
+.pw-continue{display:block;margin:14px auto 0}.pw-continue:disabled{opacity:.45;cursor:not-allowed}
+.pw-character{position:absolute;z-index:3;bottom:7%;width:clamp(110px,17vw,190px);height:auto;object-fit:contain;filter:drop-shadow(0 7px 3px #3455);animation:pwbob 2.8s ease-in-out infinite}
+.pw-boy{left:0.5%}.pw-girl{right:0.5%;animation-delay:-1.2s}
+@keyframes pwbob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-10px) rotate(1deg)}}
+.pw-trophy{position:absolute;z-index:2;right:8%;top:24%;font-size:clamp(35px,5vw,55px);animation:pwshine 2s ease-in-out infinite}
+@keyframes pwshine{50%{transform:rotate(10deg) scale(1.12);filter:drop-shadow(0 0 12px #fff)}}
+.pw-ball{position:absolute;z-index:3;left:12%;bottom:16%;font-size:35px;animation:pwbounce 1.4s ease-in-out infinite}
+@keyframes pwbounce{50%{transform:translateY(-25px) rotate(180deg)}}
+@media(max-width:650px){.pw-stage{min-height:800px;padding:15px 7px 30px}.pw-game{margin-top:17px;margin-bottom:95px;padding:13px}.pw-character{width:85px;bottom:4%}.pw-boy{left:-4px}.pw-girl{right:-4px}.pw-columns{gap:8px}.pw-option{padding:9px 3px}.pw-trophy{right:3%;top:19%}}
+</style><style>
+.custom-screen{overflow-y:auto!important}.custom-screen .task-panel{background:#fff;border:2px solid #d5e9fa;border-radius:18px;padding:16px;margin:14px 0;box-shadow:0 5px 14px #244d7210}.custom-screen .task-panel h3{margin:0 0 10px;color:#284b91}.custom-screen .task-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.custom-screen label{display:flex;flex-direction:column;gap:6px;background:#f5faff;padding:10px;border-radius:12px;font-weight:600}.custom-screen input,.custom-screen select{width:100%;padding:9px;border:2px solid #b9d8f1;border-radius:9px;background:white;font:inherit}.custom-screen .student-table{width:100%;border-collapse:collapse}.custom-screen .student-table th,.custom-screen .student-table td{border:1px solid #a8c8e5;padding:5px;text-align:center}.custom-screen .student-table input{min-width:70px}.custom-screen .word-bank{display:flex;flex-wrap:wrap;gap:9px;padding:12px;background:#eef7ff;border-radius:12px;margin:10px 0}.custom-screen .word-bank span{background:#fff;border:2px solid #9bc9ed;border-radius:20px;padding:8px 13px;cursor:grab;font-weight:700}.custom-screen .drop-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.custom-screen .drop-zone{min-height:120px;border:2px dashed #82b6e3;border-radius:14px;padding:12px;background:#f7fbff}.custom-screen .drop-items{display:flex;flex-wrap:wrap;gap:7px;min-height:50px}.custom-screen .drop-items span{background:#fff;border:1px solid #9bc9ed;border-radius:15px;padding:6px 10px}.custom-screen .order-row{display:grid;grid-template-columns:1fr 100px;gap:12px;align-items:center;padding:8px;border-bottom:1px solid #dce9f5}.custom-screen .hint{font-size:.9em;color:#64748b}.custom-screen svg{width:100%;height:auto;border-radius:16px}.custom-screen .emoji-key{padding:10px;background:#fff8df;border-radius:12px}@media(max-width:650px){.custom-screen .drop-grid{grid-template-columns:1fr}.custom-screen .task-grid{grid-template-columns:1fr}}
+</style><style>.poster-zone{background:#eaf7ff!important;border:3px dashed #78a9dc!important}.poster-zone .drop-items span{background:#fff4c9;border-color:#e9b84f;font-size:1.05em}</style><style>
+.can-word-bank{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0;padding:14px;background:#f0f8ff;border-radius:18px}.can-word-bank span{padding:9px 15px;border-radius:14px;background:#fff2b8;border:2px solid #f3cf56;font-weight:800;color:#254d85;box-shadow:0 3px 0 #e7b83d}
+.can-write-grid label{display:flex;align-items:center;gap:8px}.can-write-grid input{flex:1;min-width:180px}
+.adverb-table{width:100%;border-collapse:separate;border-spacing:4px;table-layout:fixed;margin:12px 0}.adverb-table th{background:#d9f4d4;color:#245d37;border-radius:8px;padding:8px 4px;font-size:clamp(11px,1.2vw,15px)}.adverb-table td{background:#f3fbe9;padding:3px;border:1px solid #b8dda9;border-radius:6px}.adverb-table input{width:100%;min-width:0;border:1px solid #c5dce9;border-radius:6px;padding:7px 2px;text-align:center;font-size:12px}.statement-match-grid label,.story-choice-card{background:linear-gradient(135deg,#fff,#eef8ff);border:2px solid #c6e4fa;border-radius:14px;padding:12px;box-shadow:0 3px 0 #d4e9f8}.extra-story-choices{display:grid;grid-template-columns:1fr;gap:10px}.extra-story-choices .story-choice-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,42%);align-items:center;gap:12px;padding:12px 14px}.extra-story-choices .story-choice-card select{margin:0;min-width:0}.extra-story-choices .story-choice-card strong{color:#244b91}@media(max-width:620px){.extra-story-choices .story-choice-card{grid-template-columns:1fr}.extra-story-choices .story-choice-card select{width:100%}}.statement-match-grid select{display:block;margin-top:7px;width:100%}.story-sort-row{display:flex;align-items:center;gap:12px;padding:14px;margin:10px 0;border-radius:16px;background:linear-gradient(110deg,#fff3c8,#e8f5ff);border:2px solid #b8d9f4;box-shadow:0 4px 0 #c5dff2;cursor:grab;touch-action:pan-y}.story-sort-row.dragging{opacity:.45}.story-sort-controls{display:flex;gap:6px;margin-left:auto}.story-sort-controls button{border:0;border-radius:10px;background:#348ee8;color:white;font-size:20px;font-weight:900;width:38px;height:38px;cursor:pointer}.urban-playground-scene{border-radius:22px;padding:18px;background:linear-gradient(#bdeaff 0 43%,#9bdd83 43% 100%);border:4px solid #8acaf0;margin:12px 0}.urban-scene-banner{text-align:center;font-size:clamp(18px,2vw,26px);font-weight:900;color:#18518c;background:#fff8d7;border-radius:14px;padding:10px;margin-bottom:12px}.urban-stations{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.urban-station{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:115px;padding:10px;background:rgba(255,255,255,.9);border:3px solid #fff;border-radius:18px;box-shadow:0 5px 0 rgba(45,117,165,.2);text-align:center;color:#214c79}.urban-station span{font-size:32px}.urban-station small{font-size:11px}.urban-dropzone{background:#f4fbff;border:3px dashed #62aee6;border-radius:20px;padding:16px}.urban-dropzone .drop-items{display:flex;flex-wrap:wrap;gap:10px;min-height:110px}.urban-dropzone .drop-items span{background:#fff1b9;border:2px solid #f0c44d;border-radius:14px;padding:10px;font-weight:800}@media(max-width:700px){.urban-stations{grid-template-columns:repeat(2,1fr)}.adverb-table{font-size:10px}.adverb-table th{overflow-wrap:anywhere}}
+</style><style>
+[data-activity-id="ab21-read-match"] .question-list,
+[data-activity-id="ab21-read-match"] .answer-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 18px}
+[data-activity-id="ab21-read-match"] .question-list p,
+[data-activity-id="ab21-read-match"] .answer-list p{margin:4px 0;padding:7px 10px;border-radius:12px;background:#f5f8ff}
+[data-activity-id="ab21-read-match"] select{max-width:100%;min-width:0;padding:7px;border-radius:10px}
+@media(max-width:700px){
+ [data-activity-id="ab21-read-match"] .question-list,
+ [data-activity-id="ab21-read-match"] .answer-list{grid-template-columns:1fr}
+ [data-activity-id="ab21-read-match"] .match-inputs{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+</style><style>
+/* 16:9 viewport-fit warm-up: keep the whole game visible without vertical scrolling */
+html:has(.premium-warmup.active),body:has(.premium-warmup.active){overflow:hidden}
+body:has(.premium-warmup.active) main{max-width:none;margin:8px auto;padding:0 8px}
+.premium-warmup.active{width:100%;display:flex;justify-content:center;align-items:center;overflow:hidden}
+.pw-stage{
+ width:min(100%,calc((100dvh - 145px)*1.7777778));
+ aspect-ratio:14/7;
+ height:auto;
+ min-height:0;
+ max-height:calc(100dvh - 145px);
+ padding:0;
+ border-radius:20px;
+}
+.pw-header{position:absolute;top:2.2%;left:0;right:0}
+.pw-brand{font-size:clamp(14px,1.8vw,23px);padding:4px 12px;border-radius:14px;box-shadow:0 3px 0 #2863a4}
+.pw-brand span{padding:3px 8px}
+.pw-header h1{font-size:clamp(25px,3.3vw,43px);margin:6px 0 3px}
+.pw-header p{font-size:clamp(11px,1.15vw,15px);padding:5px 13px}
+.pw-game{
+ position:absolute;left:50%;top:53%;transform:translate(-50%,-50%);
+ width:58%;max-width:720px;margin:0;padding:clamp(8px,1.3vw,17px);
+ border-width:4px;border-radius:20px;
+ box-shadow:0 7px 0 #5d9fc3,0 12px 20px #2455;
+}
+.pw-game h2{font-size:clamp(17px,2vw,26px);margin:0 0 3px}
+.pw-game>p{font-size:clamp(10px,1.05vw,14px);line-height:1.2;margin:0 auto 7px}
+.pw-columns{gap:clamp(6px,1.4vw,18px);max-width:580px}
+.pw-col h3{font-size:clamp(11px,1.2vw,16px);margin:0 0 4px}
+.pw-option{min-height:0;margin:2px 0;padding:clamp(4px,.65vw,9px) 5px;font-size:clamp(12px,1.35vw,18px);border-width:2px;border-radius:12px;box-shadow:0 2px 0 #56a8ce}
+.pw-col:nth-child(2) .pw-option{box-shadow:0 2px 0 #d8a13c}
+.pw-feedback{min-height:17px;margin:6px 0 3px;font-size:clamp(10px,1.05vw,14px)}
+.pw-reward{font-size:clamp(10px,1vw,13px);padding:3px 10px}
+.pw-continue{margin:6px auto 0;padding:7px 16px!important;font-size:clamp(11px,1vw,14px)!important}
+.pw-character{width:clamp(95px,15vw,180px);bottom:1.5%}
+.pw-boy{left:1%}.pw-girl{right:1%}
+.pw-trophy{top:23%;right:8%;font-size:clamp(26px,3.5vw,45px)}
+.pw-ball{left:11%;bottom:12%;font-size:clamp(22px,2.5vw,32px)}
+@media(max-width:700px){
+ body:has(.premium-warmup.active) main{padding:0 4px;margin:4px auto}
+ .pw-stage{width:min(100%,calc((100dvh - 120px)*1.7777778));max-height:calc(100dvh - 120px);border-radius:12px}
+ .pw-game{width:64%;padding:6px;border-width:2px;border-radius:12px}
+ .pw-game h2{font-size:clamp(12px,2.4vw,18px)}
+ .pw-game>p{font-size:clamp(8px,1.5vw,11px);margin-bottom:4px}
+ .pw-option{font-size:clamp(9px,1.8vw,13px);padding:3px 2px}
+ .pw-character{width:clamp(52px,14vw,95px)}
+ .pw-header h1{font-size:clamp(18px,4vw,28px)}
+}
+@media(max-height:560px){
+ .pw-stage{width:min(100%,calc((100dvh - 100px)*1.7777778));max-height:calc(100dvh - 100px)}
+ .pw-header{top:1%}.pw-game{top:54%;padding:5px}
+ .pw-game>p{display:none}
+ .pw-option{padding:3px 4px}
+ .pw-character{width:clamp(65px,12vw,115px)}
+}
+</style>
+<style>
+/* Full-viewport 16:9 illustrated warm-up. The generated full-body artwork is the scene background. */
+body:has(#warmupPremium.active){overflow:hidden!important}
+body:has(#warmupPremium.active)>header,
+body:has(#warmupPremium.active)>footer{display:none!important}
+body:has(#warmupPremium.active) main{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;margin:0!important;padding:0!important;overflow:hidden!important}
+#warmupPremium.active{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;margin:0!important;padding:0!important;overflow:hidden!important;border-radius:0!important}
+#warmupPremium .pw-stage{
+ position:absolute;inset:0;width:100%;height:100%;min-height:0;max-height:none;aspect-ratio:14/7;
+ overflow:hidden;border-radius:0;padding:0;
+ background-image:
+ radial-gradient(circle at 12% 16%,rgba(255,255,255,.85) 0 34px,transparent 35px),
+ radial-gradient(circle at 16% 16%,rgba(255,255,255,.85) 0 22px,transparent 23px),
+ radial-gradient(circle at 84% 13%,rgba(255,255,255,.75) 0 30px,transparent 31px),
+ linear-gradient(180deg,#8bd8f4 0%,#d8f5ff 42%,#bce99a 42%,#8fd47e 72%,#f1b17e 72%,#e99a6b 100%);
+ background-size:100% 100%;background-position:center;background-repeat:no-repeat;
+}
+#warmupPremium .pw-game{
+ position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);
+ width:min(48vw,780px);height:auto;max-height:58dvh;overflow:auto;
+ margin:0;padding:clamp(10px,1.25vw,20px);
+ background:rgba(255,253,243,.97);border:4px solid #fff;outline:3px dashed #80b9e8;
+ border-radius:22px;box-shadow:0 8px 0 #5d9fc3,0 15px 26px #2456;text-align:center;
+}
+#warmupPremium .pw-game h2{font-size:clamp(18px,2.15vw,30px);margin:0 0 5px;color:#17417b}
+#warmupPremium .pw-game>p{font-size:clamp(11px,1.05vw,15px);line-height:1.25;margin:0 auto 8px;max-width:650px;color:#31577a;font-weight:700}
+#warmupPremium .pw-columns{display:grid;grid-template-columns:1fr 1fr;gap:clamp(7px,1.3vw,18px);max-width:650px;margin:auto}
+#warmupPremium .pw-col h3{font-size:clamp(12px,1.2vw,17px);margin:0 0 5px}
+#warmupPremium .pw-option{width:100%;min-height:0;margin:3px 0;padding:clamp(5px,.65vw,10px) 5px;font-size:clamp(13px,1.4vw,20px);border:2px solid #299bd0;border-radius:15px;box-shadow:0 3px 0 #56a8ce}
+#warmupPremium .pw-col:nth-child(2) .pw-option{border-color:#e6a52c;box-shadow:0 3px 0 #d8a13c}
+#warmupPremium .pw-feedback{min-height:20px;margin:8px 0 4px;font-size:clamp(11px,1.05vw,15px)}
+#warmupPremium .pw-reward{font-size:clamp(11px,1vw,14px);padding:4px 12px}
+#warmupPremium .pw-continue{display:block;margin:8px auto 0;padding:8px 18px!important;font-size:clamp(12px,1.1vw,16px)!important}
+@media(max-width:800px){
+ #warmupPremium .pw-game{width:53vw;padding:8px;top:59%;max-height:62dvh}
+ #warmupPremium .pw-game h2{font-size:clamp(14px,2.6vw,21px)}
+ #warmupPremium .pw-game>p{font-size:clamp(9px,1.5vw,12px);margin-bottom:5px}
+ #warmupPremium .pw-option{font-size:clamp(10px,1.8vw,15px);padding:4px 3px}
+}
+@media(max-height:600px){
+ #warmupPremium .pw-game{top:59%;max-height:64dvh;padding:6px}
+ #warmupPremium .pw-game>p{display:none}
+ #warmupPremium .pw-option{padding:3px 4px}
+}
+</style>
+<style>
+/* Open 16:9 game scene: no card/frame around the exercise */
+body:has(#warmupPremium.active){overflow:hidden!important}
+#warmupPremium .pw-stage{position:absolute;inset:0;width:100%;height:100%;background:
+ linear-gradient(180deg,#73cef4 0%,#d8f6ff 43%,#b7e995 43%,#88d778 73%,#eaa06f 73%,#df895e 100%);}
+#warmupPremium .pw-game{
+ position:absolute;z-index:5;left:50%;top:54%;transform:translate(-50%,-50%);
+ width:min(52vw,780px);max-height:82vh;overflow:visible;
+ margin:0;padding:0;background:transparent;border:0;outline:0;border-radius:0;box-shadow:none;
+ text-align:center;
+}
+#warmupPremium .pw-game h2{
+ display:table;margin:0 auto 8px;padding:9px 24px;position:relative;
+ color:#17417b;font-size:clamp(18px,2.2vw,31px);font-weight:1000;
+ background:linear-gradient(180deg,#fff 0%,#e6f8ff 100%);
+ border:3px solid #fff;border-radius:35px;
+ box-shadow:0 5px 0 #85c8e6,0 8px 15px #2d669944;
+ text-shadow:0 1px white;
+}
+#warmupPremium .pw-game>p{
+ display:table;max-width:92%;margin:0 auto 14px;padding:10px 22px;
+ color:#17417b;font-size:clamp(12px,1.25vw,17px);line-height:1.25;font-weight:900;
+ background:linear-gradient(180deg,#fff 0%,#e9f9ff 100%);
+ border:2px solid white;border-radius:28px;
+ box-shadow:0 4px 0 #85c8e6,0 7px 13px #2d669933;
+}
+#warmupPremium .pw-columns{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,26px);max-width:690px;margin:auto}
+#warmupPremium .pw-col h3{
+ display:table;margin:0 auto 7px;padding:5px 20px;border-radius:22px;
+ background:linear-gradient(#fff,#f2fbff);border:2px solid white;
+ box-shadow:0 3px 0 #9ccde0;color:#17417b;font-size:clamp(13px,1.35vw,18px)
+}
+#warmupPremium .pw-option{
+ width:100%;margin:4px 0;padding:clamp(7px,.85vw,12px) 8px;min-height:0;
+ border:2px solid #fff;border-radius:20px;
+ background:linear-gradient(180deg,#fff 0%,#c9efff 100%);
+ box-shadow:0 5px 0 #4b9fc9,0 7px 12px #215a7533;
+ color:#173c72;font-size:clamp(15px,1.65vw,22px);font-weight:1000;
+}
+#warmupPremium .pw-col:nth-child(2) .pw-option{
+ background:linear-gradient(180deg,#fff9d9 0%,#ffd76e 100%);
+ box-shadow:0 5px 0 #d39a2d,0 7px 12px #76531e33;color:#704b0b;
+}
+#warmupPremium .pw-option.selected{outline:4px solid #ff6fae;transform:scale(1.04)}
+#warmupPremium .pw-option.done{background:linear-gradient(#d9ffe9,#8be0ad)!important;color:#145b38!important}
+#warmupPremium .pw-feedback{min-height:22px;margin:10px 0 5px;color:#17417b;font-weight:1000;font-size:clamp(12px,1.1vw,16px);text-shadow:0 1px white}
+#warmupPremium .pw-reward{display:inline-block;background:#fff2b8;border:2px solid white;border-radius:22px;padding:5px 14px;color:#815c0c;font-weight:1000;box-shadow:0 3px 0 #d6a93b}
+#warmupPremium .pw-continue{display:block;margin:10px auto 0;padding:9px 22px!important;font-size:clamp(13px,1.2vw,17px)!important;border:2px solid white;box-shadow:0 5px 0 #36935f!important}
+#warmupPremium .pw-continue:disabled{opacity:.45}
+.scene-cloud{position:absolute;z-index:1;width:clamp(75px,10vw,150px);height:clamp(25px,3.3vw,48px);background:#fff;border-radius:50px;filter:drop-shadow(0 4px 2px #477e9a33);animation:floatCloud 23s linear infinite}
+.scene-cloud:before,.scene-cloud:after{content:"";position:absolute;bottom:8px;background:#fff;border-radius:50%}
+.scene-cloud:before{width:42%;height:125%;left:16%}.scene-cloud:after{width:48%;height:155%;right:14%}
+.cloud-one{top:12%;left:-12%}.cloud-two{top:23%;left:70%;transform:scale(.72);animation-delay:-9s}.cloud-three{top:8%;left:38%;transform:scale(.55);animation-delay:-16s}
+@keyframes floatCloud{from{translate:0 0}to{translate:120vw 0}}
+.scene-tree{position:absolute;z-index:2;font-size:clamp(52px,8vw,112px);filter:drop-shadow(0 5px 3px #2444);animation:treeSway 4s ease-in-out infinite;transform-origin:bottom center}
+.tree-left{left:1.5%;bottom:18%}.tree-right{right:2%;bottom:17%;animation-delay:-1.5s}.tree-mid{left:17%;bottom:20%;font-size:clamp(38px,5.5vw,78px);animation-delay:-2.5s}
+@keyframes treeSway{0%,100%{rotate:-2deg}50%{rotate:2deg}}
+.scene-trophy{position:absolute;z-index:2;right:14%;top:18%;font-size:clamp(34px,5vw,65px);filter:drop-shadow(0 5px 4px #775b2e66);animation:trophyGlow 2s ease-in-out infinite}
+@keyframes trophyGlow{50%{transform:rotate(9deg) scale(1.13);filter:drop-shadow(0 0 13px #fff9)}}
+.scene-ball{position:absolute;z-index:3;left:12%;bottom:14%;font-size:clamp(27px,3.2vw,43px);animation:ballBounce 1.5s ease-in-out infinite}
+@keyframes ballBounce{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-26px) rotate(180deg)}}
+@media(max-width:760px){
+ #warmupPremium .pw-game{width:60vw;top:53%}
+ #warmupPremium .pw-game>p{padding:7px 12px;font-size:clamp(10px,1.7vw,13px)}
+ #warmupPremium .pw-option{font-size:clamp(11px,2vw,16px);padding:5px 3px}
+ .tree-left{left:-1%}.tree-right{right:-1%}
+}
+@media(max-height:620px){
+ #warmupPremium .pw-game{top:51%;width:50vw}
+ #warmupPremium .pw-game h2{padding:5px 15px;margin-bottom:4px}
+ #warmupPremium .pw-game>p{margin-bottom:6px;padding:6px 14px}
+ #warmupPremium .pw-option{padding:4px 5px;margin:2px 0}
+ #warmupPremium .pw-feedback{margin:4px 0}
+ #warmupPremium .pw-continue{margin-top:5px;padding:5px 15px!important}
+}
+</style>
+<style>/* Kids Box Unit 2 interactive visual refresh */
+.practice-screen .practice-hero,.activity-centre-screen .practice-hero{min-height:75vh;padding:12px;border-radius:26px;background:linear-gradient(135deg,#e6f8ff,#fff7d8 55%,#e5fff0);box-shadow:inset 0 0 0 4px #fff,0 8px 0 #b8d7eb}
+.practice-screen .embedded-activity,.activity-centre-screen .embedded-activity{max-width:1200px;margin:12px auto}
+.practice-screen .extra-head h2,.activity-centre-screen .extra-head h2{font-size:clamp(24px,3vw,36px);font-style:italic;color:#17417b;text-shadow:1px 2px #d5f2ff}
+.practice-screen .task-panel,.activity-centre-screen .task-panel{background:rgba(255,255,255,.86);border:2px solid #fff;border-radius:22px;box-shadow:0 5px 0 #c6e3f2;padding:clamp(12px,2vw,22px)}
+.sports-world{position:relative;isolation:isolate;overflow:hidden;border-radius:26px;padding:14px;background:linear-gradient(180deg,#c9f0ff,#f4fcff 43%,#e8ffd9)}
+.sports-world>.sports-sky-decor{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.sports-cloud{position:absolute;font-size:clamp(28px,4vw,52px);opacity:.72;animation:sportsCloudDrift 22s linear infinite}.sports-cloud.c1{top:3%;left:-7%}.sports-cloud.c2{top:19%;left:68%;animation-delay:-8s}.sports-cloud.c3{top:57%;left:-8%;animation-delay:-15s}@keyframes sportsCloudDrift{to{transform:translateX(120vw)}}
+.sports-icon{position:absolute;font-size:clamp(25px,3vw,42px);opacity:.18;animation:sportsIconFloat 4s ease-in-out infinite}.sports-icon.swim{left:3%;top:38%}.sports-icon.basketball{right:3%;top:25%}.sports-icon.skates{left:8%;bottom:5%}.sports-icon.bike{right:7%;bottom:8%}.sports-icon.skate{right:22%;top:52%}.sports-icon.football{left:48%;top:3%}@keyframes sportsIconFloat{50%{transform:translateY(-10px) rotate(8deg)}}
+.sports-world .extra-head h2 em{font-style:italic;font-family:Georgia,serif;color:#17417b;text-shadow:1px 2px #fff}.sports-world .task-panel{background:rgba(255,255,255,.92);border:3px solid #fff;border-radius:20px;box-shadow:0 5px 0 #9acde7,0 8px 16px #3e8eb522}
+.sports-world .clue-list{background:linear-gradient(135deg,#f1fbff,#fff8d9);border-radius:16px;padding:12px 16px 12px 38px}.sports-world .clue-list li{padding:5px 7px;margin:3px 0;border-radius:10px;background:rgba(255,255,255,.8);font-weight:650}
+.sports-world .student-table{width:100%;border-collapse:separate;border-spacing:4px;table-layout:fixed}.sports-world .student-table th,.sports-world-table th{background:linear-gradient(#77d6ff,#329fd8);color:#fff;text-shadow:0 1px #24658c;border:2px solid white;border-radius:10px;padding:8px 4px;box-shadow:0 3px 0 #287eaf;font-size:clamp(11px,1vw,15px)}.sports-world .student-table td,.sports-world-table td{background:linear-gradient(#fff,#e8f8ff);border:2px solid #b8e8fa;border-radius:10px;padding:5px;box-shadow:inset 0 1px white,0 2px 0 #c8e7f5}.sports-world .student-table input{width:100%;min-width:0;border:2px solid #a6dff5;border-radius:8px;padding:8px 4px;background:#fff;font-weight:800;color:#17417b;text-align:center}.sports-world .student-table input:focus{outline:3px solid #ffce58;background:#fff7cf}
+.sports-world .vocab-glow-panel .task-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.sports-world .vocab-glow-item{display:block;padding:10px 12px;border:2px solid #fff;border-radius:16px;background:linear-gradient(135deg,#e5f7ff,#fff4c8);box-shadow:0 4px 0 #add7ed;font-weight:800}.sports-world .vocab-glow-item select{display:block;width:100%;margin-top:7px;padding:9px;border:2px solid #9bd6f1;border-radius:10px;background:#fff;font-weight:800;color:#17417b}
+.screen:has(.sports-world)>.screen-top{display:none!important}
+.place-visual-question{display:flex!important;flex-direction:column;align-items:stretch;gap:8px;padding:10px!important;border-radius:18px!important;background:linear-gradient(135deg,#fff,#eaf8ff)!important;border:2px solid #fff!important;box-shadow:0 4px 0 #b6dff0!important}.place-illustration{height:112px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:14px;border:2px solid #fff;position:relative}.place-illustration:before{content:"";position:absolute;inset:0;background:linear-gradient(#9ee3ff 0 48%,#8bd67b 48%)}.place-illustration.ice:before{background:linear-gradient(#a9e7ff 0 48%,#e9fbff 48%)}.place-illustration.road:before{background:linear-gradient(#a7e3ff 0 43%,#80ce72 43%)}.place-illustration.lake:before{background:linear-gradient(#a7e3ff 0 42%,#49bce8 42%)}.place-illustration.park:before{background:linear-gradient(#a7e3ff 0 45%,#80cf75 45%)}.place-scene-emoji{z-index:1;font-size:48px;filter:drop-shadow(0 3px 2px #3456)}.place-answer{width:100%;padding:8px!important;border-radius:10px!important;border:2px solid #9bd6f1!important;background:#fff!important;font-weight:900!important}
+[data-activity-id="adverbs-pb20"],[data-activity-id="adverbs-ab20"]{background:linear-gradient(135deg,#e6f8ff,#fff6d8);border:2px solid white;border-radius:24px;padding:14px;box-shadow:0 6px 0 #b8d9eb}[data-activity-id="adverbs-pb20"] .task-grid label,[data-activity-id="adverbs-ab20"] .task-grid label{background:linear-gradient(135deg,#fff,#e7f8ff);border:2px solid #fff;border-radius:16px;padding:12px;box-shadow:0 4px 0 #b5ddec;font-weight:800}[data-activity-id="adverbs-pb20"] select,[data-activity-id="adverbs-ab20"] select{border:2px solid #94d3ee;border-radius:10px;padding:8px;background:#fff;font-weight:800}.moved-adverb-practice .extra-head h2{font-style:italic;color:#164f86}
+.tap-match-activity{background:linear-gradient(135deg,#e5f8ff,#fff4d3);border:2px solid white;border-radius:24px;padding:14px;box-shadow:0 6px 0 #b9dced}.tap-match-board{display:grid;grid-template-columns:1fr 1fr;gap:18px}.tap-match-column{display:flex;flex-direction:column;gap:7px;padding:12px;border-radius:18px;background:rgba(255,255,255,.75);border:2px solid white}.tap-match-column h3{text-align:center;color:#17417b}.tap-match-column button{border:2px solid #fff;border-radius:13px;padding:10px;background:linear-gradient(#fff,#dff4ff);box-shadow:0 3px 0 #8bc8e2;color:#17417b;font-weight:800;text-align:left;cursor:pointer}.tap-match-column:nth-child(2) button{background:linear-gradient(#fff9df,#ffe39a);box-shadow:0 3px 0 #d9ad4a}.tap-match-column button.selected{outline:4px solid #f69ac1}.tap-match-column button.matched{background:linear-gradient(#d6ffe7,#8ee1b1)!important;border-color:#48b97a!important;box-shadow:0 3px 0 #329a62!important;color:#145b38}.tap-match-column button.wrong{animation:matchShake .25s}@keyframes matchShake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}.tap-match-status{text-align:center;font-weight:1000;color:#17417b;margin:12px}.tap-match-activity .check-btn{display:block;margin:0 auto}
+.table-and-statements{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:14px;align-items:start}.adverb-table-side,.statement-side{background:linear-gradient(135deg,#f2fbff,#fff8dd);border:2px solid #fff;border-radius:18px;padding:10px;box-shadow:0 4px 0 #c3e0ee;min-width:0}.adverb-table-side .adverb-table{width:100%;font-size:clamp(10px,.9vw,13px);border-collapse:separate;border-spacing:2px}.adverb-table-side .adverb-table th{background:linear-gradient(#70d2fa,#2d9dd3);color:white;border-radius:7px;padding:6px 3px}.adverb-table-side .adverb-table td{background:#fff;border:1px solid #b8e6f7;border-radius:7px;padding:3px}.adverb-table-side .adverb-table input{width:100%;min-width:0;border:1px solid #9ed8ef;border-radius:5px;padding:5px 2px;text-align:center;font-weight:800}.statement-side .statement-match-grid{display:grid;grid-template-columns:1fr;gap:7px}.statement-side .statement-match-grid label{padding:8px;border-radius:12px;background:linear-gradient(135deg,#fff,#e7f8ff);border:2px solid white;box-shadow:0 3px 0 #b6ddec;font-size:13px;font-weight:750}.statement-side select{display:block;width:100%;margin-top:5px;padding:7px;border:2px solid #98d8f0;border-radius:9px;background:white;font-weight:800}
+.activity-centre-screen .embedded-activity{background:linear-gradient(135deg,#dff6ff,#fff4d1);border-radius:24px;padding:14px;border:2px solid white;box-shadow:0 6px 0 #bddced}.activity-centre-screen .can-word-bank span{background:linear-gradient(#fff,#ffe89a);border:2px solid #fff;box-shadow:0 4px 0 #d7ad46;font-weight:900}.activity-centre-screen .can-write-grid label{background:linear-gradient(135deg,#fff,#e5f7ff);border:2px solid white;border-radius:15px;padding:10px;box-shadow:0 4px 0 #a9d6e9}
+.park-missions{margin-top:15px;padding:14px;border-radius:20px;background:linear-gradient(135deg,#e3f8ff,#fff2c7);border:2px solid white;box-shadow:0 4px 0 #b8d8e8}.park-missions h3{margin:0 0 5px;color:#17417b}.mission-picks{display:flex;flex-wrap:wrap;gap:8px}.mission-picks button{flex:1 1 190px;border:2px solid white;border-radius:13px;padding:10px;background:linear-gradient(#fff,#dff3ff);box-shadow:0 3px 0 #92c6df;font-weight:900;color:#17417b;cursor:pointer}.mission-picks button.selected{background:linear-gradient(#fff5cb,#ffd86e);outline:3px solid #f0b938}.mission-result{padding:10px;background:white;border-radius:12px;font-weight:800;color:#24527c}.mission-tip{font-weight:800;color:#8a6418}
+@media(max-width:850px){.table-and-statements{grid-template-columns:1fr}.sports-world .vocab-glow-panel .task-grid{grid-template-columns:1fr}.tap-match-board{gap:8px}.tap-match-column button{font-size:12px;padding:7px}}
+</style>
+<style id="uniform-image-ratio-14x7">
+/* All lesson images use a 14:7 frame; contain preserves the complete source image. */
+img { aspect-ratio: 14 / 7 !important; object-fit: contain !important; }
+img.book-page { display:block; width:100%; height:auto !important; max-width:100%; }
+img.place-pic { width:112px !important; height:56px !important; margin:0 0 7px; border-radius:10px; background:#f7fbff; }
+</style>
+<style>
+/* Persistent audio controls: reachable without scrolling back to the page top */
+#audioDock{position:fixed;left:50%;transform:translateX(-50%);bottom:76px;z-index:40;
+ display:none;align-items:center;gap:12px;width:min(760px,calc(100vw - 28px));
+ padding:10px 14px;background:#fffffffa;border:2px solid #9edcff;border-radius:18px;
+ box-shadow:0 8px 28px #164c7638}
+#audioDock.visible{display:flex}
+#audioDock button{flex:0 0 auto;border:0;border-radius:12px;padding:10px 14px;
+ background:linear-gradient(90deg,#38b7ff,#287de2);color:white;font-weight:900;cursor:pointer}
+#audioDock .dock-track{min-width:0;flex:1}
+#audioDock input[type=range]{width:100%;accent-color:#238be9}
+#audioDock .audio-time{display:block;font-size:12px;font-weight:800;color:#42627f;white-space:nowrap}
+@media(max-width:560px){#audioDock{bottom:72px;gap:8px;padding:8px}#audioDock button{padding:9px;font-size:13px}}
+/* Keep the page and media tools in a compact, predictable viewport layout */
+.book-screen .book-wrap{max-height:calc(100vh - 220px);overflow:auto}
+.book-screen .book-page{max-height:calc(100vh - 240px);width:100%;height:auto;object-fit:contain}
+</style><style>
+/* Image zoom: preserve the complete page and scroll within the image frame */
+.book-screen .book-wrap{
+  max-height:calc(100vh - 220px);
+  overflow:auto !important;
+  overscroll-behavior:contain;
+  position:relative;
+}
+.book-screen .book-page{
+  display:block;
+  width:100%;
+  height:auto !important;
+  max-width:100%;
+  max-height:calc(100vh - 240px);
+  object-fit:contain !important;
+  object-position:top center;
+  transition:width .15s ease;
+}
+.book-screen .book-page[style*="width:"]{
+  flex:none;
+}
+</style></head><body>
+<header><div class="logo">⭐ Kids Box 4 · Good sports</div><div class="progress"><i id="progressFill"></i></div><div class="pill">⭐ <span id="score">0</span></div></header>
+<main>
+<section class="screen active" id="start"><div class="panel hero"><div><div class="badge">🎮 UNIT 2 · GOOD SPORTS</div><h1>Let's play &amp; learn!</h1><p class="sub">First, warm up with adjectives from Unit 1. Then explore your Good sports pages.</p><button class="btn green" onclick="go(1)">Start the adventure →</button></div><div class="hero-art">🏅🏃‍♀️🎨⭐</div></div></section><section class="screen premium-warmup" id="warmupPremium">
+<div class="pw-stage">
+<div class="scene-cloud cloud-one"></div><div class="scene-cloud cloud-two"></div><div class="scene-cloud cloud-three"></div>
+<div class="scene-tree tree-left">🌳</div><div class="scene-tree tree-right">🌲</div><div class="scene-tree tree-mid">🌳</div>
+<div class="scene-trophy">🏆</div><div class="scene-ball">⚽</div>
+<div class="pw-game">
+<h2>🌟 Adjective Challenge!</h2>
+<p>Match each word with its opposite. Tap one word on the left and its opposite on the right.</p>
+<div class="pw-columns">
+<div class="pw-col"><h3>🔤 Words</h3><div id="pwLeft"></div></div>
+<div class="pw-col"><h3>🔤 Opposites</h3><div id="pwRight"></div></div>
+</div>
+<div aria-live="polite" class="pw-feedback" id="pwFeedback">Find all 4 pairs to earn your stars!</div>
+<div class="pw-reward" id="pwReward">⭐ 0 / 4 pairs</div>
+<button class="btn green pw-continue" id="pwContinue" onclick="go(2)">Continue to Unit 2 →</button>
+</div>
+</div>
+</section>
+<section class="screen book-screen">
+<div class="screen-top"><span class="tag">Pupil's Book • page 18</span><span class="tiny">UNIT 2 · GOOD SPORTS</span></div>
+<div class="media-row"><button class="media-btn audio-btn" data-play-label="🔊 Play Track 16" onclick="playAudio(this,'KidsBox_PupilsBook4_Unit2_page18_Track_16.mp3')">🔊 Play Track 16</button><button class="media-btn audio-btn" onclick="playAudio(this,'KidsBox_PupilsBook4_Unit2_page18_Track_17.mp3')">🔊 Play Track 17</button></div><div class="book-wrap"><div class="zoom-tools"><button aria-label="Zoom in" onclick="zoomPage(this,1.15)" type="button">+</button><button aria-label="Zoom out" onclick="zoomPage(this,0.87)" type="button">−</button><button class="zoom-reset" onclick="resetZoom(this)" type="button">100%</button></div><img alt="Pupil's Book • page 18" class="book-page" src="media/unit2/img01.jpg"/></div>
+</section><section class="screen"><div class="embedded-activity extra-screen custom-screen" data-activity-id="activities-sort-new"><div class="embedded-activity-top"><span class="tag">PRACTICE · PB PAGE 18</span><span class="tiny">UNIT 2 · GOOD SPORTS</span></div><div class="extra-head"><h2>🏃 Activities: sort and describe</h2><p>Put the activities into the categories, then identify each activity from its description.</p></div><div class="task-panel"><h3>1. Sort the activities</h3><p>Drag each word into the correct category.</p><div class="word-bank" id="sportsBank"><span draggable="true">dance</span><span draggable="true">roller skate</span><span draggable="true">climb</span><span draggable="true">sail</span><span draggable="true">ice skate</span><span draggable="true">swim</span><span draggable="true">fish</span><span draggable="true">skateboard</span></div><div class="drop-grid"><div class="drop-zone" data-accept="roller skate,climb,sail,fish,skateboard"><h3>Activities outside</h3><div class="drop-items"></div></div><div class="drop-zone" data-accept="dance,ice skate,swim"><h3>Activities inside</h3><div class="drop-items"></div></div></div><p class="hint">Some activities can be done in more than one place. For this exercise, choose the most typical place.</p><button class="extra-check" onclick="checkDrag(this)">Check sorting</button></div><div class="task-panel"><h3>2. Read and complete</h3><div class="task-grid"><label>1. You do this to music. <select data-answer="dance"><option value="">Choose an activity…</option><option>dance</option><option>fish</option><option>sail</option></select></label><label>2. You put on special boots with wheels and move along. <select data-answer="roller skate"><option value="">Choose an activity…</option><option>roller skate</option><option>ice skate</option><option>skateboard</option></select></label><label>3. You move up a rock or wall. <select data-answer="climb"><option value="">Choose an activity…</option><option>climb</option><option>swim</option><option>sail</option></select></label><label>4. You go on the water in a boat. <select data-answer="sail"><option value="">Choose an activity…</option><option>swim</option><option>sail</option><option>fish</option></select></label><label>5. You move on ice. <select data-answer="ice skate"><option value="">Choose an activity…</option><option>roller skate</option><option>ice skate</option><option>skateboard</option></select></label><label>6. You move through water. <select data-answer="swim"><option value="">Choose an activity…</option><option>swim</option><option>climb</option><option>dance</option></select></label><label>7. You catch fish with a rod. <select data-answer="fish"><option value="">Choose an activity…</option><option>fish</option><option>sail</option><option>skateboard</option></select></label><label>8. You ride on a board with wheels. <select data-answer="skateboard"><option value="">Choose an activity…</option><option>skateboard</option><option>roller skate</option><option>climb</option></select></label></div><button class="extra-check" onclick="checkCustom(this)">Check answers</button></div><p class="extra-feedback"></p></div></section>
+<section class="screen book-screen">
+<div class="screen-top"><span class="tag">Activity Book • page 18</span><span class="tiny">UNIT 2 · GOOD SPORTS</span></div>
+<div class="media-row"><button class="media-btn audio-btn" onclick="playAudio(this,'KBNGESS_KidsBox_ActivityBook4_Unit02_Page18_Track_03.mp3')">🔊 Play Track 03</button></div><div class="book-wrap"><div class="zoom-tools"><button aria-label="Zoom in" onclick="zoomPage(this,1.15)" type="button">+</button><button aria-label="Zoom out" onclick="zoomPage(this,0.87)" type="button">−</button><button class="zoom-reset" onclick="resetZoom(this)" type="button">100%</button></div><img alt="Pupil's Book page 18 — Good sports" class="book-page" src="media/unit2/img02.jpg" style="width:100%;height:auto;aspect-ratio:14/7;object-fit:contain;"/></div>
+</section><section class="screen practice-screen"><div class="practice-hero"><div class="screen-top"><span class="tag">PRACTICE · ACTIVITY BOOK PAGE 18</span><span class="tiny">UNIT 2 · GOOD SPORTS</span></div><div class="embedded-activity extra-screen custom-screen" data-activity-id="sentence-order-drag-p19">
+<div class="embedded-activity-top"><span class="tag">PRACTICE · SENTENCE ORDER</span><span class="tiny">UNIT 2 · GOOD SPORTS</span></div>
+<div class="extra-head"><h2>✏️ Put the words in the correct order</h2><p>Tap a word above, then tap the empty box where it belongs. The words are already arranged above the answer boxes.</p></div>
+<div class="task-panel sentence-order-panel">
+<style>
+.sentence-order-panel .order-item{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;min-height:34px;min-width:38px;padding:6px 11px;margin:3px;border-radius:999px;background:#e8f5ff;border:2px solid #8ac9f2;box-shadow:0 3px 0 #b7dff8;font-size:13px;line-height:1.1;font-weight:800;cursor:pointer;touch-action:manipulation;user-select:none;flex:0 0 auto;color:#244d78}
+.sentence-order-panel .order-item.selected{background:#fff0a8;border-color:#e9b92e;box-shadow:0 3px 0 #d6a51e;transform:translateY(-1px)}
+.sentence-order-panel .order-item.used{opacity:.35;cursor:default;box-shadow:none}
+.sentence-order-panel .order-bank{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:8px;min-height:48px;width:100%;box-sizing:border-box;padding:9px;border:1.5px dashed #9ccbe9;border-radius:12px;background:#f7fcff;margin:5px 0 7px;overflow:visible;white-space:normal}
+.sentence-order-panel .order-slots{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:7px;min-height:38px;width:100%;margin:4px 0;overflow:visible;white-space:normal;padding:3px 0}
+.sentence-order-panel .order-slot{flex:0 1 auto;min-width:48px;min-height:36px;padding:6px 9px;border:1.5px dashed #b7c8d8;border-radius:9px;background:#fff;color:#31506a;font-size:12px;font-weight:700;cursor:pointer}
+.sentence-order-panel .order-slot.filled{border-style:solid;background:#f0f9ff;border-color:#7bb8e3}
+.sentence-order-panel .order-row{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:7px;padding:9px 10px;margin:8px 0;border-radius:11px;background:#fbfdff;border:1px solid #d8eafa;min-width:0;width:100%;box-sizing:border-box}.sentence-order-panel .order-number{display:block;width:100%;margin:0 0 2px}.sentence-order-panel .order-bank{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center;justify-content:flex-start;gap:7px;width:100%;min-width:0;overflow:visible!important;white-space:normal!important}.sentence-order-panel .order-slots{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center;gap:6px;width:100%;min-width:0;overflow:visible!important;white-space:normal!important}.sentence-order-panel .order-item{display:inline-flex!important;flex:0 0 auto!important;white-space:nowrap!important;writing-mode:horizontal-tb!important;transform:none!important}.sentence-order-panel .order-slot{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto!important;writing-mode:horizontal-tb!important}
+.sentence-order-panel .order-row.correct{border:2px solid #39b86b;background:#effcf3}
+.sentence-order-panel .order-row.incorrect{border:2px solid #e56b6b;background:#fff3f3}
+.sentence-order-panel .order-number{font-weight:800;color:#2369b2}
+
+.sentence-order-panel .order-item{max-width:100%;white-space:normal;overflow-wrap:anywhere;flex:0 1 auto}
+.sentence-order-panel .order-bank,.sentence-order-panel .order-slots{max-width:100%;min-width:0}
+@media(max-width:600px){.sentence-order-panel .order-item{font-size:12px;padding:7px 9px;margin:1px}.sentence-order-panel .order-slot{font-size:11px;min-width:44px;padding:6px 7px}.sentence-order-panel .order-bank{gap:6px;padding:8px}.sentence-order-panel .order-slots{gap:6px}}
+</style>
+<div class="order-row" data-order-row="1"><div class="order-number">1. Make a sentence</div><div class="order-bank" data-order-bank=""></div><div class="order-slots" data-order-slots=""></div></div>
+<div class="order-row" data-order-row="2"><div class="order-number">2. Make a sentence</div><div class="order-bank" data-order-bank=""></div><div class="order-slots" data-order-slots=""></div></div>
+<div class="order-row" data-order-row="3"><div class="order-number">3. Make a sentence</div><div class="order-bank" data-order-bank=""></div><div class="order-slots" data-order-slots=""></div></div>
+<div class="order-row" data-order-row="4"><div class="order-number">4. Make a sentence</div><div class="order-bank" data-order-bank=""></div><div class="order-slots" data-order-slots=""></div></div>
+<div class="order-row" data-order-row="5"><div class="order-number">5. Make a sentence</div><div class="order-bank" data-order-bank=""></div><div class="order-slots" data-order-slots=""></div></div>
+</div>
+<button class="extra-check" onclick="checkSentenceOrder(this)" type="button">Check answers</button>
+<button class="extra-check" onclick="resetSentenceOrder(this)" style="margin-left:8px;background:#7186a5" type="button">Try again</button>
+<p aria-live="polite" class="extra-feedback"></p>
+</div></div></section>
+<section class="screen book-screen">
+<div class="embedded-activity extra-screen custom-screen sports-world" data-activity-id="table-jobs-p19"><div aria-hidden="true" class="sports-sky-decor"><span class="sports-cloud c1">☁️</span><span class="sports-cloud c2">☁️</span><span class="sports-cloud c3">☁️</span><span class="sports-icon swim">🏊</span><span class="sports-icon basketball">🏀</span><span class="sports-icon skates">🛼</span><span class="sports-icon bike">🚴</span><span class="sports-icon skate">🛹</span><span class="sports-icon football">⚽</span></div><div class="embedded-activity-top"><span class="tag">PRACTICE · PB PAGE 19</span><span class="tiny">UNIT 2 · GOOD SPORTS</span></div><div class="extra-head"><h2>🏅 <em>People, sports and equipment</em></h2><p>Read the clues, complete the table and match each question with the correct profession.</p></div><div class="task-panel">
+<h3>1. Read and complete the table</h3>
+<p>Paul, Metin, Amira and Beth are at the sports centre. They want to learn how to do different things. Read the clues and complete the table.</p>
+<ol class="clue-list">
+<li>The boy who’s twelve wants to learn to climb. He needs strong shoes and a helmet.</li>
+<li>Beth wants to learn to swim so she needs a towel.</li>
+<li>Beth and Paul are both twelve.</li>
+<li>Metin is eleven and Amira is ten.</li>
+<li>The girl who’s ten wants to learn to roller skate. She needs some roller skates and a helmet.</li>
+<li>The boy who’s eleven wants to play volleyball. He needs a big ball.</li>
+</ol>
+<div class="table-scroll">
+<table class="student-table glow-table">
+<tr class="glow-row"><th>Name</th><th>Age</th><th>Sport</th><th>Equipment</th></tr>
+<tr class="glow-row"><td><input aria-label="Name row 1" data-answer="Metin" placeholder="Name"/></td><td><input aria-label="Age row 1" data-answer="11" placeholder="Age"/></td><td><input aria-label="Sport row 1" data-answer="volleyball" placeholder="Sport"/></td><td>big ball</td></tr>
+<tr class="glow-row"><td><input aria-label="Name row 2" data-answer="Beth" placeholder="Name"/></td><td><input aria-label="Age row 2" data-answer="12" placeholder="Age"/></td><td>swim</td><td><input aria-label="Equipment row 2" data-answer="towel" placeholder="Equipment"/></td></tr>
+<tr class="glow-row"><td>Amira</td><td><input aria-label="Age row 3" data-answer="10" placeholder="Age"/></td><td><input aria-label="Sport row 3" data-answer="roller skate" placeholder="Sport"/></td><td><input aria-label="Equipment row 3" data-answer="roller skates and a helmet" placeholder="Equipment"/></td></tr>
+<tr class="glow-row"><td><input aria-label="Name row 4" data-answer="Paul" placeholder="Name"/></td><td>12</td><td><input aria-label="Sport row 4" data-answer="climb" placeholder="Sport"/></td><td><input aria-label="Equipment row 4" data-answer="strong shoes and a helmet" placeholder="Equipment"/></td></tr>
+</table>
+</div>
+</div><div class="task-panel vocab-glow-panel">
+<h3>2. Read and write the words</h3>
+<p>What do we call people who…? Choose the matching emoji and profession.</p>
+<div class="task-grid">
+<label class="vocab-glow-item">1. What do we call people who teach?
+      <select data-answer="teachers"><option value="">Choose a profession…</option><option value="teachers">👩‍🏫 teachers</option><option value="dancer">💃 dancer</option><option value="climber">🧗 climber</option></select>
+</label>
+<label class="vocab-glow-item">2. What do we call people who dance?
+      <select data-answer="dancers"><option value="">Choose a profession…</option><option value="singer">🎤 singer</option><option value="dancers">💃 dancers</option><option value="swimmer">🏊 swimmer</option></select>
+</label>
+<label class="vocab-glow-item">3. What do we call people who climb?
+      <select data-answer="climbers"><option value="">Choose a profession…</option><option value="climbers">🧗 climbers</option><option value="winner">🏆 winner</option><option value="teacher">👩‍🏫 teacher</option></select>
+</label>
+<label class="vocab-glow-item">4. What do we call people who swim?
+      <select data-answer="swimmers"><option value="">Choose a profession…</option><option value="swimmers">🏊 swimmers</option><option value="ice skater">⛸️ ice skater</option><option value="dancer">💃 dancer</option></select>
+</label>
+<label class="vocab-glow-item">5. What do we call people who ice skate?
+      <select data-answer="ice skaters"><option value="">Choose a profession…</option><option value="ice skaters">⛸️ ice skaters</option><option value="singer">🎤 singer</option><option value="climber">🧗 climber</option></select>
+</label>
+<label class="vocab-glow-item">6. What do we call people who win?
+      <select data-answer="winners"><option value="">Choose a profession…</option><option value="winners">🏆 winners</option><option value="teacher">👩‍🏫 teacher</option><option value="swimmer">🏊 swimmer</option></select>
+</label>
+<label class="vocab-glow-item">7. What do we call people who sing?
+      <select data-answer="singers"><option value="">Choose a profession…</option><option value="dancer">💃 dancer</option><option value="singers">🎤 singers</option><option value="winner">🏆 winner</option></select>
+</label>
+</div>
+</div><button class="extra-check" onclick="checkCustom(this)">Check answers</button><p class="extra-feedback"></p></div></section>
+<section class="screen book-screen">
+<div class="screen-top"><span class="tag">Activity Book • page 19</span><span class="tiny">UNIT 2 · GOOD SPORTS</span></div>
+<div class="book-wrap"><div class="zoom-tools"><button aria-label="Zoom in" onclick="zoomPage(this,1.15)" type="button">+</button><button aria-label="Zoom out" onclick="zoomPage(this,0.87)" type="button">−</button><button class="zoom-reset" onclick="resetZoom(this)" type="button">100%</button></div></div>
+<div class="media-row"></div>
+<div class="embedded-activity extra-screen custom-screen" data-activity-id="want-places-p19"><div class="embedded-activity-top"><span class="tag">PRACTICE · AB PAGE 19</span><span class="tiny">UNIT 2 · GOOD SPORTS</span></div><div class="extra-head"><h2>💭 What do you want to do?</h2><p>Choose activities, write about your wishes and identify places.</p></div><div class="task-panel"><h3>1. What do you want to do?</h3><p>Tick the activities you and your friends want to try.</p><table class="student-table sports-world-table"><tr><th>Name</th><th>skateboard</th><th>dance</th><th>climb</th><th>sail</th><th>ice skate</th><th>fish</th></tr><tr><td>Me</td><td><input aria-label="skateboard for me" type="checkbox"/></td><td><input aria-label="dance for me" type="checkbox"/></td><td><input aria-label="climb for me" type="checkbox"/></td><td><input aria-label="sail for me" type="checkbox"/></td><td><input aria-label="ice skate for me" type="checkbox"/></td><td><input aria-label="fish for me" type="checkbox"/></td></tr><tr><td><input aria-label="Friend 1 name" placeholder="Name" type="text"/></td><td><input aria-label="skateboard for friend 1" type="checkbox"/></td><td><input aria-label="dance for friend 1" type="checkbox"/></td><td><input aria-label="climb for friend 1" type="checkbox"/></td><td><input aria-label="sail for friend 1" type="checkbox"/></td><td><input aria-label="ice skate for friend 1" type="checkbox"/></td><td><input aria-label="fish for friend 1" type="checkbox"/></td></tr><tr><td><input aria-label="Friend 2 name" placeholder="Name" type="text"/></td><td><input aria-label="skateboard for friend 2" type="checkbox"/></td><td><input aria-label="dance for friend 2" type="checkbox"/></td><td><input aria-label="climb for friend 2" type="checkbox"/></td><td><input aria-label="sail for friend 2" type="checkbox"/></td><td><input aria-label="ice skate for friend 2" type="checkbox"/></td><td><input aria-label="fish for friend 2" type="checkbox"/></td></tr><tr><td><input aria-label="Friend 3 name" placeholder="Name" type="text"/></td><td><input aria-label="skateboard for friend 3" type="checkbox"/></td><td><input aria-label="dance for friend 3" type="checkbox"/></td><td><input aria-label="climb for friend 3" type="checkbox"/></td><td><input aria-label="sail for friend 3" type="checkbox"/></td><td><input aria-label="ice skate for friend 3" type="checkbox"/></td><td><input aria-label="fish for friend 3" type="checkbox"/></td></tr></table><h3>2. Write sentences with want to.</h3><div class="task-grid"><label><img alt="skate park" class="place-pic" src="media/unit2/img03.jpg"/>I <input placeholder="want to…"/></label><label><img alt="ice rink" class="place-pic" src="media/unit2/img04.jpg"/>My teacher <input placeholder="wants to…"/></label><label><img alt="road" class="place-pic" src="media/unit2/img05.jpg"/>My friends <input placeholder="want to…"/></label></div></div><div class="task-panel"><h3>3. Read and match the place</h3><div class="task-grid"><label class="place-visual-question"><span aria-hidden="true" class="place-illustration rink"><span class="place-scene-emoji">🛼</span></span>1. A place where you can learn how to roller skate.<select class="place-answer" data-answer="skate park"><option value="">Choose…</option><option>skate park</option><option>ice rink</option><option>lake</option></select></label><label class="place-visual-question"><span aria-hidden="true" class="place-illustration ice"><span class="place-scene-emoji">⛸️</span></span>2. A place where you can go ice skating.<select class="place-answer" data-answer="ice rink"><option value="">Choose…</option><option>ice rink</option><option>road</option><option>lake</option></select></label><label class="place-visual-question"><span aria-hidden="true" class="place-illustration road"><span class="place-scene-emoji">🚴</span></span>3. A place where you can learn to ride a bike.<select class="place-answer" data-answer="road"><option value="">Choose…</option><option>road</option><option>lake</option><option>skate park</option></select></label><label class="place-visual-question"><span aria-hidden="true" class="place-illustration lake"><span class="place-scene-emoji">⛵</span></span>4. A place where you can learn how to sail.<select class="place-answer" data-answer="lake"><option value="">Choose…</option><option>lake</option><option>ice rink</option><option>park</option></select></label><label class="place-visual-question"><span aria-hidden="true" class="place-illustration park"><span class="place-scene-emoji">🛹</span></span>5. A place where you mustn’t skateboard.<select class="place-answer" data-answer="park"><option value="">Choose…</option><option>park</option><option>lake</option><option>ice rink</option></select></label></div></div><button class="extra-check" onclick="checkCustom(this)">Check answers</button><p class="extra-feedback"></p></div><div class="embedded-activity extra-screen" data-activity-id="extra-grammar">
+<div class="embedded-activity-top"><span class="tag">PRACTICE · AB PAGE 19 · GRAMMAR</span><span class="tiny">UNIT 2 · GRAMMAR</span></div>
+<div class="extra-head"><h2>🧩 Want to…? Build it correctly!</h2><p>Choose the correct form. Pay attention to I, he, she, we and they.</p></div>
+<div class="extra-grid" id="grammarGrid"></div><button class="extra-check" onclick="checkExtra('grammarGrid','grammarFeedback')">Check answers</button><p class="extra-feedback" id="grammarFeedback"></p><p class="extra-progress">6 questions · Read the whole sentence before choosing.</p>
+</div></section>
+<section class="screen book-screen">
+<div class="screen-top"><span class="tag">Pupil's Book • page 20</span><span class="tiny">UNIT 2 · GOOD SPORTS</span></div>
+<div class="media-row"><button class="media-btn audio-btn" onclick="playAudio(this,'KidsBox_PupilsBook4_Unit2_page20_Track_18.mp3')">🔊 Play Track 18</button><button class="media-btn video-btn" onclick="openVideo('Language video')">▶ Watch Language video</button></div><div class="book-wrap"><div class="zoom-tools"><button aria-label="Zoom in" onclick="zoomPage(this,1.15)" type="button">+</button><button aria-label="Zoom out" onclick="zoomPage(this,0.87)" type="button">−</button><button class="zoom-reset" onclick="resetZoom(this)" type="button">100%</button></div><img alt="Pupil's Book • page 20" class="book-page" src="media/unit2/img06.jpg"/></div>
+</section>
+<section class="screen book-screen">
+<div class="screen-top"><span class="tag">Activity Book • page 20</span><span class="tiny">UNIT 2 · GOOD SPORTS</span></div>
+<div class="book-wrap"><div class="zoom-tools"><button aria-label="Zoom in" onclick="zoomPage(this,1.15)" type="button">+</button><button aria-label="Zoom out" onclick="zoomPage(this,0.87)" type="button">−</button><button class="zoom-reset" onclick="resetZoom(this)" type="button">100%</button></div></div>
+<div class="media-row"></div>
+<div class="embedded-activity extra-screen custom-screen" data-activity-id="adverbs-ab20"><div class="embedded-activity-top"><span class="tag">PRACTICE · AB PAGE 20</span><span class="tiny">UNIT 2 · GOOD SPORTS</span></div><div class="extra-head"><h2>📝 Adverbs: choose and describe yourself</h2><p>Practise adverbs, then describe how you do everyday activities.</p></div><div class="task-panel"><h3>1. Read and circle.</h3><div class="task-grid"><label>She is writing carefully / quickly. She is copying a long sentence neatly and checking every letter. <select data-answer="carefully"><option value="">Choose…</option><option>carefully</option><option>quickly</option></select></label><label>They are running quickly / slowly. They are racing to the finish line. <select data-answer="quickly"><option value="">Choose…</option><option>quickly</option><option>slowly</option></select></label><label>I am drawing badly / well. My picture is messy and the people look strange. <select data-answer="badly"><option value="">Choose…</option><option>badly</option><option>well</option></select></label><label>You are walking slowly / loudly. You are taking tiny steps because your leg hurts. <select data-answer="slowly"><option value="">Choose…</option><option>slowly</option><option>loudly</option></select></label><label>He is reading well / badly. He reads every word correctly and fluently. <select data-answer="well"><option value="">Choose…</option><option>well</option><option>badly</option></select></label><label>We are speaking quietly / carefully. We are in the library and do not want to disturb anyone. <select data-answer="quietly"><option value="">Choose…</option><option>quietly</option><option>carefully</option></select></label></div></div><div class="task-panel"><h3>2. Complete the sentences about you.</h3><p>Choose an adverb from the word bank for each sentence.</p><p class="word-bank">badly · well · slowly · quickly · carefully · loudly · quietly</p><div class="task-grid"><label>1. I sing <select><option value="">Choose an adverb…</option><option>badly</option><option>well</option><option>slowly</option><option>quickly</option><option>carefully</option><option>loudly</option><option>quietly</option></select></label><label>1. I think I play tennis <select><option value="">Choose an adverb…</option><option>badly</option><option>well</option><option>slowly</option><option>quickly</option><option>carefully</option><option>loudly</option><option>quietly</option></select></label><label>2. I write <select><option value="">Choose an adverb…</option><option>badly</option><option>well</option><option>slowly</option><option>quickly</option><option>carefully</option><option>loudly</option><option>quietly</option></select></label><label>3. I read <select><option value="">Choose an adverb…</option><option>badly</option><option>well</option><option>slowly</option><option>quickly</option><option>carefully</option><option>loudly</option><option>quietly</option></select></label><label>4. I ride my bike <select><option value="">Choose an adverb…</option><option>badly</option><option>well</option><option>slowly</option><option>quickly</option><option>carefully</option><option>loudly</option><option>quietly</option></select></label><label>5. I eat <select><option value="">Choose an adverb…</option><option>badly</option><option>well</option><option>slowly</option><option>quickly</option><option>carefully</option><option>loudly</option><option>quietly</option></select></label><label>6. I drink <select><option value="">Choose an adverb…</option><option>badly</option><option>well</option><option>slowly</option><option>quickly</option><option>carefully</option><option>loudly</option><option>quietly</option></select></label><label>7. I sometimes walk <select><option value="">Choose an adverb…</option><option>badly</option><option>well</option><option>slowly</option><option>quickly</option><option>carefully</option><option>loudly</option><option>quietly</option></select></label><label>8. I play the guitar <select><option value="">Choose an adverb…</option><option>badly</option><option>well</option><option>slowly</option><option>quickly</option><option>carefully</option><option>loudly</option><option>quietly</option></select></label><label>9. I sometimes talk <select><option value="">Choose an adverb…</option><option>badly</option><option>well</option><option>slowly</option><option>quickly</option><option>carefully</option><option>loudly</option><option>quietly</option></select></label></div><p class="hint">This is a personal activity. There is no single correct answer.</p></div><button class="extra-check" onclick="checkCustom(this)">Check first activity</button><p class="extra-feedback"></p></div>
+</section>
+<section class="screen book-screen">
+<div class="screen-top"><span class="tag">Pupil's Book • page 21</span><span class="tiny">UNIT 2 · GOOD SPORTS</span></div>
+<div class="media-row"><button class="media-btn audio-btn" onclick="playAudio(this,'KidsBox_PupilsBook4_Unit2_page21_Track_19.mp3')">🔊 Play Track 19</button><button class="media-btn audio-btn" onclick="playAudio(this,'KidsBox_PupilsBook4_Unit2_page21_Track_20.mp3')">🔊 Play Track 20</button><button class="media-btn audio-btn" onclick="playAudio(this,'KidsBox_PupilsBook4_Unit2_page21_Track_21.mp3')">🔊 Play Track 21</button><button class="media-btn video-btn" onclick="openVideo('Song video')">▶ Watch Song video</button><button class="media-btn video-btn" onclick="openVideo('Karaoke video')">▶ Watch Karaoke</button></div><div class="book-wrap"><div class="zoom-tools"><button aria-label="Zoom in" onclick="zoomPage(this,1.15)" type="button">+</button><button aria-label="Zoom out" onclick="zoomPage(this,0.87)" type="button">−</button><button class="zoom-reset" onclick="resetZoom(this)" type="button">100%</button></div><img alt="Pupil's Book • page 21" class="book-page" src="media/unit2/img07.jpg"/></div>
+</section><section class="screen practice-screen activity-centre-screen"><div class="practice-hero"><div class="screen-top"><span class="tag">PRACTICE · PUPIL’S BOOK PAGE 21</span><span class="tiny">UNIT 2 · GOOD SPORTS</span></div><div class="embedded-activity extra-screen custom-screen" data-activity-id="activity-centre-pb21"><div class="embedded-activity-top"><span class="tag">PRACTICE · PB PAGE 21</span><span class="tiny">UNIT 2 · GOOD SPORTS</span></div><div class="extra-head"><h2>🎨 Describe the Activity Centre</h2><p>Look at the colourful picture and describe the activities you can do there.</p></div><div class="task-panel"><h3>Look at the activity words. Write sentences with can or can’t.</h3><p>Use the words as ideas. Make your own sentences.</p><div class="can-word-bank"><span>skateboard</span><span>climb</span><span>sail</span><span>run</span><span>dance</span><span>jump</span><span>swim</span><span>roller skate</span></div><p class="hint">Example: I can climb. I can’t sail.</p><div class="task-grid can-write-grid"><label>1. <input placeholder="Write a sentence with can / can’t" type="text"/></label><label>2. <input placeholder="Write a sentence with can / can’t" type="text"/></label><label>3. <input placeholder="Write a sentence with can / can’t" type="text"/></label><label>4. <input placeholder="Write a sentence with can / can’t" type="text"/></label></div><p class="hint">⭐ Try to use a different activity word in each sentence.</p></div></div></div></section>
+<section class="screen book-screen">
+<div class="screen-top"><span class="tag">Activity Book • page 21</span><span class="tiny">UNIT 2 · GOOD SPORTS</span></div>
+<div class="book-wrap"><div class="zoom-tools"><button aria-label="Zoom in" onclick="zoomPage(this,1.15)" type="button">+</button><button aria-label="Zoom out" onclick="zoomPage(this,0.87)" type="button">−</button><button class="zoom-reset" onclick="resetZoom(this)" type="button">100%</button></div></div>
+<div class="media-row"></div>
+<div class="embedded-activity extra-screen custom-screen tap-match-activity" data-activity-id="ab21-read-match"><div class="embedded-activity-top"><span class="tag">PRACTICE · AB PAGE 21</span><span class="tiny">READING · ADVERBS OF MANNER</span></div><div class="extra-head"><h2>📖 Read and match</h2><p>Tap a sentence on the left, then tap the matching ending on the right. Correct pairs will connect and light up.</p></div><div class="tap-match-board"><div class="tap-match-column"><h3>💬 Sentences</h3><button data-pair="g">1. We're shouting loudly</button><button data-pair="e">2. She's talking quietly</button><button data-pair="d">3. He's walking slowly</button><button data-pair="a">4. You're running quickly</button><button data-pair="f">5. They're winning</button><button data-pair="b">6. She's carrying the boxes carefully</button><button data-pair="c">7. I need an eraser</button></div><div class="tap-match-column"><h3>✨ Endings</h3><button data-pair="b">b. because she doesn't want to drop them.</button><button data-pair="f">f. because they're playing well.</button><button data-pair="a">a. because your school bus is going.</button><button data-pair="c">c. because I'm drawing very badly.</button><button data-pair="g">g. because we're watching an exciting football game.</button><button data-pair="d">d. because he's got a backache.</button><button data-pair="e">e. because she's in the library.</button></div></div><div aria-live="polite" class="tap-match-status">⭐ 0 / 7 matched</div><button class="check-btn" id="tapMatchReset" type="button">Try again</button></div></section><section class="screen practice-screen adverb-table-screen"><div class="practice-hero"><div class="screen-top"><span class="tag">PRACTICE · ACTIVITY BOOK PAGE 21</span><span class="tiny">UNIT 2 · GOOD SPORTS</span></div><section class="embedded-activity extra-screen custom-screen" data-activity-id="ab21-adverb-table"><div class="embedded-activity-top"><span class="tag">PRACTICE · AB PAGE 21</span><span class="tiny">UNIT 2 · GOOD SPORTS</span></div><div class="extra-head"><h2>📋 Read and complete the table</h2><p>Write the adverbs in the table. Then read the sentences and choose the person.</p></div><div class="task-panel"><h3>1. Complete the table</h3><p>Use the information from the lesson. Lenny’s answers are given.</p><table class="adverb-table"><thead><tr><th>Name</th><th>swim</th><th>play football</th><th>play the piano</th><th>sing</th><th>write</th><th>climb</th><th>draw</th></tr></thead><tbody><tr><th>Alex</th><td><input aria-label="Alex swim" placeholder="…" type="text"/></td><td><input aria-label="Alex play football" placeholder="…" type="text"/></td><td><input aria-label="Alex play the piano" placeholder="…" type="text"/></td><td><input aria-label="Alex sing" placeholder="…" type="text"/></td><td><input aria-label="Alex write" placeholder="…" type="text"/></td><td><input aria-label="Alex climb" placeholder="…" type="text"/></td><td><input aria-label="Alex draw" placeholder="…" type="text"/></td></tr><tr><th>Meera</th><td><input aria-label="Meera swim" placeholder="…" type="text"/></td><td><input aria-label="Meera play football" placeholder="…" type="text"/></td><td><input aria-label="Meera play the piano" placeholder="…" type="text"/></td><td><input aria-label="Meera sing" placeholder="…" type="text"/></td><td><input aria-label="Meera write" placeholder="…" type="text"/></td><td><input aria-label="Meera climb" placeholder="…" type="text"/></td><td><input aria-label="Meera draw" placeholder="…" type="text"/></td></tr><tr><th>Lenny</th><td><input aria-label="Lenny swim" placeholder="…" type="text"/></td><td><input aria-label="Lenny play football" value="well"/></td><td><input aria-label="Lenny play the piano" value="badly"/></td><td><input aria-label="Lenny sing" placeholder="…" type="text"/></td><td><input aria-label="Lenny write" placeholder="…" type="text"/></td><td><input aria-label="Lenny climb" placeholder="…" type="text"/></td><td><input aria-label="Lenny draw" placeholder="…" type="text"/></td></tr><tr><th>Suzy</th><td><input aria-label="Suzy swim" placeholder="…" type="text"/></td><td><input aria-label="Suzy play football" placeholder="…" type="text"/></td><td><input aria-label="Suzy play the piano" placeholder="…" type="text"/></td><td><input aria-label="Suzy sing" placeholder="…" type="text"/></td><td><input aria-label="Suzy write" placeholder="…" type="text"/></td><td><input aria-label="Suzy climb" placeholder="…" type="text"/></td><td><input aria-label="Suzy draw" placeholder="…" type="text"/></td></tr><tr><th>Simon</th><td><input aria-label="Simon swim" placeholder="…" type="text"/></td><td><input aria-label="Simon play football" placeholder="…" type="text"/></td><td><input aria-label="Simon play the piano" placeholder="…" type="text"/></td><td><input aria-label="Simon sing" placeholder="…" type="text"/></td><td><input aria-label="Simon write" placeholder="…" type="text"/></td><td><input aria-label="Simon climb" placeholder="…" type="text"/></td><td><input aria-label="Simon draw" placeholder="…" type="text"/></td></tr><tr><th>Stella</th><td><input aria-label="Stella swim" placeholder="…" type="text"/></td><td><input aria-label="Stella play football" placeholder="…" type="text"/></td><td><input aria-label="Stella play the piano" placeholder="…" type="text"/></td><td><input aria-label="Stella sing" placeholder="…" type="text"/></td><td><input aria-label="Stella write" placeholder="…" type="text"/></td><td><input aria-label="Stella climb" placeholder="…" type="text"/></td><td><input aria-label="Stella draw" placeholder="…" type="text"/></td></tr></tbody></table><h3>2. Read and match</h3><p>Choose the person who matches each description.</p><div class="task-grid statement-match-grid"><label>1. The person who plays football well plays the piano badly. <select aria-label="Match statement 1"><option value="">Choose a name</option><option value="Alex">Alex</option><option value="Meera">Meera</option><option value="Lenny">Lenny</option><option value="Suzy">Suzy</option><option value="Simon">Simon</option><option value="Stella">Stella</option></select></label><label>2. The person who swims quickly sings quietly. <select aria-label="Match statement 2"><option value="">Choose a name</option><option value="Alex">Alex</option><option value="Meera">Meera</option><option value="Lenny">Lenny</option><option value="Suzy">Suzy</option><option value="Simon">Simon</option><option value="Stella">Stella</option></select></label><label>3. The person who writes well swims slowly. <select aria-label="Match statement 3"><option value="">Choose a name</option><option value="Alex">Alex</option><option value="Meera">Meera</option><option value="Lenny">Lenny</option><option value="Suzy">Suzy</option><option value="Simon">Simon</option><option value="Stella">Stella</option></select></label><label>4. The person who sings loudly writes slowly. <select aria-label="Match statement 4"><option value="">Choose a name</option><option value="Alex">Alex</option><option value="Meera">Meera</option><option value="Lenny">Lenny</option><option value="Suzy">Suzy</option><option value="Simon">Simon</option><option value="Stella">Stella</option></select></label><label>5. The person who plays the piano well climbs carefully. <select aria-label="Match statement 5"><option value="">Choose a name</option><option value="Alex">Alex</option><option value="Meera">Meera</option><option value="Lenny">Lenny</option><option value="Suzy">Suzy</option><option value="Simon">Simon</option><option value="Stella">Stella</option></select></label><label>6. The person who climbs quickly draws well. <select aria-label="Match statement 6"><option value="">Choose a name</option><option value="Alex">Alex</option><option value="Meera">Meera</option><option value="Lenny">Lenny</option><option value="Suzy">Suzy</option><option value="Simon">Simon</option><option value="Stella">Stella</option></select></label></div><p class="hint">Complete the table first, then use the information to match all six descriptions.</p></div></section></div></section>
+<section class="screen book-screen">
+<div class="screen-top"><span class="tag">Pupil's Book • page 22</span><span class="tiny">UNIT 2 · GOOD SPORTS</span></div>
+<div class="media-row"><button class="media-btn audio-btn" onclick="playAudio(this,'KidsBox_PupilsBook4_Unit2_page22_Track_22.mp3')">🔊 Play Track 22</button><button class="media-btn video-btn" onclick="openVideo('KBNGESS_KidsBox_Level4_Unit2_Locks_sounds_and_spelling_video.mp4')">▶ Watch video</button></div><div class="book-wrap"><div class="zoom-tools"><button aria-label="Zoom in" onclick="zoomPage(this,1.15)" type="button">+</button><button aria-label="Zoom out" onclick="zoomPage(this,0.87)" type="button">−</button><button class="zoom-reset" onclick="resetZoom(this)" type="button">100%</button></div><img alt="Pupil's Book • page 22" class="book-page" src="media/unit2/img08.jpg"/></div>
+</section><section class="screen"><div class="embedded-activity extra-screen custom-screen" data-activity-id="clusters-ab22"><div class="embedded-activity-top"><span class="tag">PRACTICE · AB PAGE 22</span><span class="tiny">UNIT 2 · GOOD SPORTS</span></div><div class="extra-head"><h2>🔤 Consonant clusters: sp / sl</h2><p>Read the words and sort them by their beginning consonant cluster.</p></div><div class="task-panel"><h3>Put the words into the correct group: sp or sl.</h3><div class="word-bank" id="clusterBank"><span class="drag-word" draggable="true">super</span><span class="drag-word" draggable="true">spider</span><span class="drag-word" draggable="true">skateboard</span><span class="drag-word" draggable="true">slowly</span><span class="drag-word" draggable="true">sleepy</span><span class="drag-word" draggable="true">sloth</span></div><div class="drop-grid"><div class="drop-zone" data-accept="super,spider,skateboard"><h3>sp</h3><div class="drop-items"></div></div><div class="drop-zone" data-accept="slowly,sleepy,sloth"><h3>sl</h3><div class="drop-items"></div></div></div></div><p class="hint">Read aloud: “Sleepy sloth swims and slinks slowly.”</p><button class="extra-check" onclick="checkDrag(this)">Check answers</button><p class="extra-feedback"></p></div></section>
+<section class="screen book-screen">
+<div class="screen-top"><span class="tag">Activity Book • page 22</span><span class="tiny">UNIT 2 · GOOD SPORTS</span></div>
+<div class="book-wrap"><div class="zoom-tools"><button aria-label="Zoom in" onclick="zoomPage(this,1.15)" type="button">+</button><button aria-label="Zoom out" onclick="zoomPage(this,0.87)" type="button">−</button><button class="zoom-reset" onclick="resetZoom(this)" type="button">100%</button></div><img alt="Activity Book • page 22" class="book-page" src="media/unit2/img09.jpg"/></div>
+<div class="media-row"></div>
+<div class="embedded-activity extra-screen custom-screen" data-activity-id="sports-day-writing"><div class="embedded-activity-top"><span class="tag">PRACTICE · AB PAGE 22</span><span class="tiny">UNIT 2 · GOOD SPORTS</span></div><div class="extra-head"><h2>🏅 Sports Day · Describe the picture</h2><p>Write four sentences about the Sports Day scene.</p></div><div class="task-panel"><h3>Look at the Sports Day picture and write four sentences.</h3><p>Describe what the children are doing. Try using present continuous and adverbs.</p><div class="task-grid"><label>1. <input placeholder="The children are…"/></label><label>2. <input placeholder="The children are…"/></label><label>3. <input placeholder="The children are…"/></label><label>4. <input placeholder="The children are…"/></label></div></div></div></section>
+<section class="screen book-screen">
+<div class="screen-top"><span class="tag">Pupil's Book • page 23</span><span class="tiny">UNIT 2 · GOOD SPORTS</span></div>
+<div class="media-row"><button class="media-btn audio-btn" onclick="playAudio(this,'KidsBox_PupilsBook4_Unit2_page23_Track_23.mp3')">🔊 Play Track 23</button><button class="media-btn video-btn" onclick="openVideo('Story video')">▶ Watch Story video</button></div><div class="book-wrap"><div class="zoom-tools"><button aria-label="Zoom in" onclick="zoomPage(this,1.15)" type="button">+</button><button aria-label="Zoom out" onclick="zoomPage(this,0.87)" type="button">−</button><button class="zoom-reset" onclick="resetZoom(this)" type="button">100%</button></div><img alt="Pupil's Book • page 23" class="book-page" src="media/unit2/img10.jpg"/></div>
+</section><section class="screen"><div class="embedded-activity extra-screen" data-activity-id="extra-story"><div class="embedded-activity-top"><span class="tag">PRACTICE · PB PAGE 23 · STORY</span><span class="tiny">UNIT 2 · LOCK &amp; KEY</span></div><div class="extra-head"><h2>🕵️ Lock &amp; Key · Story detective</h2><p>Answer the questions, then put the short story in the correct order.</p></div><div class="task-panel"><h3>1. Choose the correct answer</h3><div class="task-grid extra-story-choices">
+<label class="story-choice-card"><strong>1. Why do Lock and Key visit Peter’s school?</strong><select data-answer="To talk about their work"><option value="">Choose…</option><option>To teach Maths</option><option>To talk about their work</option><option>To play a concert</option></select></label>
+<label class="story-choice-card"><strong>2. What do the detectives say they do?</strong><select data-answer="They help people and find people and things"><option value="">Choose…</option><option>They teach children</option><option>They paint pictures</option><option>They help people and find people and things</option></select></label>
+<label class="story-choice-card"><strong>3. What happens when lunchtime arrives?</strong><select data-answer="The children go to lunch"><option value="">Choose…</option><option>The children go to lunch</option><option>The lesson starts</option><option>The detectives go home</option></select></label></div></div>
+<div class="task-panel"><h3>2. Put the paragraphs in the correct order</h3><p>Drag the paragraphs up or down to put the story in the correct order.</p>
+<div class="story-sort-row" draggable="true"><span><b>A.</b> Later, Lock and Key play a game with the children. Everyone enjoys the new sport.</span><div class="story-sort-controls"><button aria-label="Move paragraph up" class="move-up" onclick="moveStoryParagraph(this,-1)" type="button">↑</button><button aria-label="Move paragraph down" class="move-down" onclick="moveStoryParagraph(this,1)" type="button">↓</button></div></div>
+<div class="story-sort-row" draggable="true"><span><b>B.</b> Lock and Key go to Peter’s school. They tell the children about their work as detectives.</span><div class="story-sort-controls"><button aria-label="Move paragraph up" class="move-up" onclick="moveStoryParagraph(this,-1)" type="button">↑</button><button aria-label="Move paragraph down" class="move-down" onclick="moveStoryParagraph(this,1)" type="button">↓</button></div></div>
+<div class="story-sort-row" draggable="true"><span><b>C.</b> At lunchtime, the children come outside. They see a ball and get ready to play.</span><div class="story-sort-controls"><button aria-label="Move paragraph up" class="move-up" onclick="moveStoryParagraph(this,-1)" type="button">↑</button><button aria-label="Move paragraph down" class="move-down" onclick="moveStoryParagraph(this,1)" type="button">↓</button></div></div></div>
+<button class="extra-check" onclick="checkStoryOrder(this)">Check answers</button><p class="extra-feedback"></p></div></section><section class="screen book-screen" id="movers-listening-unit2">
+<div class="screen-top"><span class="tag">Movers Listening • Unit 2</span><span class="tiny">UNIT 2 · GOOD SPORTS</span></div>
+<div class="media-row"><button class="media-btn audio-btn" onclick="playAudio(this,'KBNGESS_KidsBox_ActivityBook4_Unit02_Page23_Track_04.mp3')">🔊 Play Track 04</button></div><div class="book-wrap"><div class="zoom-tools"><button aria-label="Zoom in" onclick="zoomPage(this,1.15)" type="button">+</button><button aria-label="Zoom out" onclick="zoomPage(this,0.87)" type="button">−</button><button class="zoom-reset" onclick="resetZoom(this)" type="button">100%</button></div><img alt="Movers Listening • Unit 2 • Listening Part 5" class="book-page" src="media/unit2/img11.jpg"/></div>
+</section>
+<section class="screen book-screen">
+<div class="screen-top"><span class="tag">Activity Book • page 24</span><span class="tiny">UNIT 2 · GOOD SPORTS</span></div>
+<div class="book-wrap"><div class="zoom-tools"><button aria-label="Zoom in" onclick="zoomPage(this,1.15)" type="button">+</button><button aria-label="Zoom out" onclick="zoomPage(this,0.87)" type="button">−</button><button class="zoom-reset" onclick="resetZoom(this)" type="button">100%</button></div><img alt="Activity Book • page 24" class="book-page" src="media/unit2/img12.jpg"/></div>
+</section><section class="screen"><div class="embedded-activity extra-screen custom-screen" data-activity-id="urban-sports-poster"><div class="embedded-activity-top"><span class="tag">PRACTICE · AB PAGE 24 · PROJECT</span><span class="tiny">UNIT 2 · URBAN SPORTS</span></div><div class="extra-head"><h2>🛹 Make your own urban sports poster</h2><p>Choose equipment and design a new activity.</p></div><div class="task-panel"><h3>Drag the equipment onto the playground to make your own urban sport poster.</h3><div aria-label="Interactive urban sports park" class="urban-playground-scene"><div class="urban-scene-banner">🌳 YOUR URBAN SPORTS PARK 🌳</div><div class="urban-stations"><div class="urban-station"><span>🛹</span><b>SKATE ZONE</b><small>ramps &amp; tricks</small></div><div class="urban-station"><span>⚽</span><b>BALL AREA</b><small>throw &amp; kick</small></div><div class="urban-station"><span>🪢</span><b>JUMP ZONE</b><small>rope games</small></div><div class="urban-station"><span>🚴</span><b>RIDE TRACK</b><small>bike skills</small></div></div></div><div class="word-bank" id="posterBank"><span data-item="skateboard" draggable="true">🛹 skateboard</span><span data-item="ball" draggable="true">⚽ ball</span><span data-item="rope" draggable="true">🪢 rope</span><span data-item="cones" draggable="true">🔶 cones</span><span data-item="helmet" draggable="true">⛑️ helmet</span><span data-item="bicycle" draggable="true">🚲 bicycle</span><span data-item="bottle targets" draggable="true">🧴 bottle targets</span><span data-item="scooter" draggable="true">🛴 scooter</span><span data-item="roller skates" draggable="true">🛼 roller skates</span><span data-item="safety pads" draggable="true">🦺 safety pads</span><span data-item="mini ramp" draggable="true">🪜 mini ramp</span><span data-item="goal" draggable="true">🥅 goal</span><span data-item="bench" draggable="true">🪑 bench</span><span data-item="water station" draggable="true">💧 water station</span><span data-item="cones barrier" draggable="true">🚧 cones barrier</span></div><div class="drop-zone poster-zone urban-dropzone"><h3>🧩 Build your park: drop equipment here</h3><div class="drop-items" style="min-height:90px"></div></div><div class="park-missions"><h3>🎯 Park designer challenge</h3><p>Choose a mission for your new park:</p><div class="mission-picks"><button data-mission="A safe beginner skate course with a helmet and soft cones." type="button">🛹 Safe skate course</button><button data-mission="A team ball game with a goal, cones and a marked play area." type="button">⚽ Team ball challenge</button><button data-mission="A bike and scooter route with signs, benches and a water station." type="button">🚴 Ride &amp; refresh route</button><button data-mission="A jump zone with ropes, cones and a safe landing area." type="button">🪢 Jump zone</button></div><p aria-live="polite" class="mission-result">Pick a mission to get your design idea.</p><p class="mission-tip">⭐ Bonus: include at least 3 different pieces of equipment and explain one safety rule.</p><p class="mission-tip">🏁 Final goal: give your park a name, choose equipment, create one activity and write two simple rules.</p></div><label>My new urban sport is called: <input placeholder="Name your sport"/></label><label>How do you play it? <textarea placeholder="Write 2–3 rules" rows="3"></textarea></label></div><p class="hint">Move at least three pieces of equipment onto the playground, then describe your sport.</p></div></section>
+<section class="screen book-screen">
+<div class="screen-top"><span class="tag">Activity Book • page 25</span><span class="tiny">UNIT 2 · GOOD SPORTS</span></div>
+<div class="book-wrap"><div class="zoom-tools"><button aria-label="Zoom in" onclick="zoomPage(this,1.15)" type="button">+</button><button aria-label="Zoom out" onclick="zoomPage(this,0.87)" type="button">−</button><button class="zoom-reset" onclick="resetZoom(this)" type="button">100%</button></div><img alt="Activity Book • page 25" class="book-page" src="media/unit2/img13.jpg"/></div><div class="embedded-activity extra-screen" data-activity-id="extra-bottle">
+<div class="embedded-activity-top"><span class="tag">AFTER READING THE POSTER · AB PAGE 25</span><span class="tiny">UNIT 2 · BOTTLE BOUNCE</span></div>
+<div class="extra-head"><h2>🎯 Bottle Bounce: Read, understand and use English</h2><p>Practise the equipment, rules, sequence and adverbs from the poster.</p></div>
+<div class="extra-grid" id="bottleGrid"></div><button class="extra-check" onclick="checkExtra('bottleGrid','bottleFeedback')">Check answers</button><p class="extra-feedback" id="bottleFeedback"></p><p class="extra-progress">6 questions · Can you explain how to play?</p>
+</div>
+<div class="embedded-activity extra-screen custom-screen" data-activity-id="bottle-vocab-match"><div class="embedded-activity-top"><span class="tag">AFTER THE POSTER · AB PAGE 25</span><span class="tiny">UNIT 2 · GOOD SPORTS</span></div><div class="extra-head"><h2>🧴 Bottle Bounce · Vocabulary</h2><p>Match each English word with its Russian meaning.</p></div><div class="task-panel"><h3>Match the English words with their Russian meanings.</h3><div class="task-grid"><label>1. wall<select data-answer="стена"><option value="">Выбери перевод…</option><option>стена</option><option>верёвка</option><option>мяч</option></select></label><label>2. string<select data-answer="верёвка"><option value="">Выбери перевод…</option><option>мяч</option><option>верёвка</option><option>бутылка</option></select></label><label>3. ball<select data-answer="мяч"><option value="">Выбери перевод…</option><option>мяч</option><option>стена</option><option>бутылка</option></select></label><label>4. plastic bottles<select data-answer="пластиковые бутылки"><option value="">Выбери перевод…</option><option>пластиковые бутылки</option><option>верёвка</option><option>стена</option></select></label></div></div><button class="extra-check" onclick="checkCustom(this)">Check answers</button><p class="extra-feedback"></p></div></section><section class="screen book-screen">
+<div class="screen-top"><span class="tag">Review • page 25</span><span class="tiny">UNIT 2 · GOOD SPORTS</span></div>
+<div class="book-wrap"><div class="zoom-tools"><button aria-label="Zoom in" onclick="zoomPage(this,1.15)" type="button">+</button><button aria-label="Zoom out" onclick="zoomPage(this,0.87)" type="button">−</button><button class="zoom-reset" onclick="resetZoom(this)" type="button">100%</button></div><img alt="Review • page 25" class="book-page" src="media/unit2/img14.jpg"/></div>
+<div class="media-row"></div>
+<div class="embedded-activity extra-screen custom-screen" data-activity-id="lesson-feedback"><div class="embedded-activity-top"><span class="tag">FINAL REFLECTION</span><span class="tiny">UNIT 2 · GOOD SPORTS</span></div><div class="extra-head"><h2>⭐ Rate the lesson</h2><p>Tell us what you thought about Unit 2.</p></div><div class="task-panel"><h3>How was this lesson?</h3><label>How difficult was it? <select><option>Choose…</option><option>Very easy</option><option>Easy</option><option>Quite difficult</option><option>Very difficult</option></select></label><label>What did you enjoy most? <input placeholder="I enjoyed…"/></label><label>What would you like to practise again? <input placeholder="I want to practise…"/></label><label>Give the lesson a score from 1 to 10: <input max="10" min="1" placeholder="1–10" type="number"/></label></div>
+<div class="embedded-activity extra-screen custom-screen" data-activity-id="wordwall-practice-links" style="margin-top:24px;">
+<div class="embedded-activity-top"><span class="tag">EXTRA PRACTICE</span><span class="tiny">WORDWALL · UNIT 2</span></div>
+<div class="extra-head">
+<h2>🎮 More practice on Wordwall</h2>
+<p>Choose a game and practise the Unit 2 vocabulary and grammar.</p>
+</div>
+<div class="task-panel" style="display:grid;gap:14px;">
+<a href="https://wordwall.net/ru/resource/70888716/kids-box-4-unit-2-adverbs-of-manner" rel="noopener noreferrer" style="display:block;padding:16px 18px;border-radius:18px;background:#fff3d6;color:#26334a;font-weight:700;text-decoration:none;" target="_blank">⭐ Adverbs of manner</a>
+<a href="https://wordwall.net/resource/23880571/kids-box-4-unit-2-what-are-they-doing-good-sport" rel="noopener noreferrer" style="display:block;padding:16px 18px;border-radius:18px;background:#e4f7ee;color:#26334a;font-weight:700;text-decoration:none;" target="_blank">🏃 What are they doing? Good sport</a>
+<a href="https://wordwall.net/ru/resource/81749787/english/kids-box-4-unit-2" rel="noopener noreferrer" style="display:block;padding:16px 18px;border-radius:18px;background:#e9e8ff;color:#26334a;font-weight:700;text-decoration:none;" target="_blank">🎯 Kids Box 4 · Unit 2</a>
+</div>
+</div>
+</div></section>
+</main>
+<footer><button class="navbtn" id="back" onclick="prev()">← Back</button><span id="screenCount" style="font-weight:900;color:#5a83a5">1 / 20</span><button class="navbtn next" id="next" onclick="next()">Next →</button></footer>
+<div class="modal" id="videoModal" onclick="if(event.target===this)closeVideo()"><div class="modal-box"><button class="close" onclick="closeVideo()">×</button><video controls="" id="videoPlayer" playsinline=""></video></div></div>
+<script>
+const ASSETS={"B3D5B875-D34F-4ADB-A0DC-19CA40AD402E.jpeg":"media/unit2/img01.jpg","16763B16-6CD2-4FC2-8345-406574AECEBF.jpeg":"media/unit2/img15.jpg","BAFDB395-552C-460D-AF1B-41512A58A15C.jpeg":"media/unit2/img16.jpg","D40159E8-2312-4F23-8734-C49D7172E8F3.jpeg":"media/unit2/img17.jpg","BCF85A48-F98C-40AA-90DC-A4A55B34A546.jpeg":"media/unit2/img06.jpg","7AA338AB-76FE-48BB-AF7C-8D39C8A637EC.jpeg":"media/unit2/img18.jpg","EBDA23AD-2E33-40B6-839C-D7EC94DAF2B0.jpeg":"media/unit2/img07.jpg","9EAFDC81-A98C-4D3C-A411-1C8733586497.jpeg":"media/unit2/img19.jpg","E7114650-8C06-40B7-8607-D5ACF25E327B.jpeg":"media/unit2/img08.jpg","270F8D43-417A-4196-95F0-FAFF7AA2772A.jpeg":"media/unit2/img09.jpg","B90B21BB-2EE8-4C68-966F-CA4070CDD555.jpeg":"media/unit2/img10.jpg","1B48A831-CFE6-49A5-ADC0-E8C142DE6CA3.jpeg":"media/unit2/img12.jpg","63ADB3E6-21BC-4DA7-BFDE-9FCC6070D8F3.jpeg":"media/unit2/img14.jpg","KBNGESS_KidsBox_Level4_Unit2_Language_video.mp4":"media/unit2/video01.mp4","KBNGESS_KidsBox_Level4_Unit2_Song_video.mp4":"media/unit2/video02.mp4","KBNGESS_KidsBox_Level4_Unit2_Karaoke_video.mp4":"media/unit2/video03.mp4","KBNGESS_KidsBox_Level4_Unit2_Locks_sounds_and_spelling_video.mp4":"media/unit2/video04.mp4","KBNGESS_KidsBox_Level4_Unit2_Story_video.mp4":"media/unit2/video05.mp4","KBNGESS_KidsBox_Level4_Unit2_CLIL_video.mp4":"media/unit2/video06.mp4","KidsBox_PupilsBook4_Unit2_page22_Track_22.mp3":"media/unit2/audio01.mp3","KidsBox_PupilsBook4_Unit2_page21_Track_21.mp3":"media/unit2/audio02.mp3","KidsBox_PupilsBook4_Unit2_page18_Track_17.mp3":"media/unit2/audio03.mp3","KidsBox_PupilsBook4_Unit2_page20_Track_18.mp3":"media/unit2/audio04.mp3","KidsBox_PupilsBook4_Unit2_page21_Track_20.mp3":"media/unit2/audio05.mp3","KidsBox_PupilsBook4_Unit2_page23_Track_23.mp3":"media/unit2/audio06.mp3","KBNGESS_KidsBox_ActivityBook4_Unit02_Page18_Track_03.mp3":"media/unit2/audio07.mp3","KidsBox_PupilsBook4_Unit2_page21_Track_19.mp3":"media/unit2/audio08.mp3","KidsBox_PupilsBook4_Unit2_page24_Track_24.mp3":"media/unit2/audio09.mp3","KBNGESS_KidsBox_ActivityBook4_Unit02_Page23_Track_04.mp3":"media/unit2/audio10.mp3","KidsBox_PupilsBook4_Unit2_page18_Track_16.mp3":"media/unit2/audio11.mp3"};
+const screens=[...document.querySelectorAll('.screen')];let current=0,score=0,matchDone=new Set(),meaningIndex=0,oppIndex=0,spellIndex=0;
+const words=[
+{w:'quick',e:'⚡',clue:'You do something fast.',opp:'slow'},
+{w:'slow',e:'🐢',clue:'Not fast.',opp:'quick'},
+{w:'difficult',e:'🧩',clue:'Not easy. It is hard to do.',opp:'easy'},
+{w:'exciting',e:'🎢',clue:'It makes you feel very happy and interested.',opp:'boring'},
+{w:'boring',e:'🥱',clue:'Not interesting. It makes you feel tired.',opp:'exciting'},
+{w:'terrible',e:'🌧️',clue:'Very bad.',opp:'amazing'},
+{w:'careful',e:'🛡️',clue:'You think about what you are doing to avoid danger.',opp:'careless'},
+{w:'brave',e:'🦁',clue:'Not afraid; ready to do difficult things.',opp:'scared'},
+{w:'busy',e:'📚',clue:'You have a lot of things to do.',opp:'free'},
+{w:'easy',e:'🍰',clue:'Not difficult.',opp:'difficult'},
+{w:'amazing',e:'✨',clue:'Very good and surprising.',opp:'terrible'}
+];
+const clueOrder=[0,3,6,7,8,9,10,4,2,5,1],oppPairs=[['quick','slow'],['difficult','easy'],['exciting','boring'],['terrible','amazing']];
+function award(){score++;document.getElementById('score').textContent=score}
+function go(n){current=Math.max(0,Math.min(screens.length-1,n));screens.forEach((s,i)=>s.classList.toggle('active',i===current));updateNav();window.scrollTo(0,0)}
+function updateNav(){document.getElementById('back').disabled=current===0;document.getElementById('next').disabled=current===0||current===screens.length-1;document.getElementById('screenCount').textContent=(current+1)+' / '+screens.length;document.getElementById('progressFill').style.width=((current+1)/screens.length*100)+'%'}
+function next(){go(current+1)}
+function prev(){go(current-1)}
+const adjectivePairs=[
+ {id:'quick',word:'quick',opp:'slow'},
+ {id:'difficult',word:'difficult',opp:'easy'},
+ {id:'exciting',word:'exciting',opp:'boring'},
+ {id:'amazing',word:'amazing',opp:'terrible'}
+];
+let pairSelection=null,matchedPairIds=new Set();
+function initMatch(){
+ const left=document.getElementById('picturePairs'),right=document.getElementById('wordPairs');
+ if(left.dataset.ready==='1')return;
+ left.dataset.ready='1';right.dataset.ready='1';
+ const shuffled=arr=>[...arr].sort(()=>Math.random()-.5);
+ shuffled(adjectivePairs).forEach(p=>{
+  const b=document.createElement('button');b.type='button';b.className='pair-card';b.dataset.id=p.id;
+  b.textContent=p.word;b.onclick=()=>selectPair(b,'left');left.appendChild(b);
+ });
+ shuffled(adjectivePairs).forEach(p=>{
+  const b=document.createElement('button');b.type='button';b.className='pair-card';b.dataset.id=p.id;
+  b.textContent=p.opp;b.onclick=()=>selectPair(b,'right');right.appendChild(b);
+ });
+}
+function selectPair(btn,side){
+ if(btn.classList.contains('matched'))return;
+ if(!pairSelection||pairSelection.side===side){
+  document.querySelectorAll('#match .pair-card.selected').forEach(x=>x.classList.remove('selected'));
+  pairSelection={btn,side};btn.classList.add('selected');return;
+ }
+ const first=pairSelection.btn,second=btn;first.classList.remove('selected');pairSelection=null;
+ if(first.dataset.id===second.dataset.id){
+  first.classList.add('matched');second.classList.add('matched');matchedPairIds.add(first.dataset.id);award();
+  document.getElementById('matchFeedback').textContent='⭐ Correct pair!';
+  if(matchedPairIds.size===adjectivePairs.length)document.getElementById('matchFeedback').textContent='🎉 All pairs matched! Press Next to start Unit 2.';
+ }else{
+  first.classList.add('wrong');second.classList.add('wrong');document.getElementById('matchFeedback').textContent='Not a pair. Try again!';
+  setTimeout(()=>{first.classList.remove('wrong');second.classList.remove('wrong')},550);
+ }
+}
+function initMeaning(){let item=words[clueOrder[meaningIndex%clueOrder.length]];document.getElementById('meaningQ').textContent='💡 '+item.clue;let c=document.getElementById('meaningChoices');c.innerHTML='';let arr=[item.w,...words.filter(x=>x.w!==item.w).sort(()=>Math.random()-.5).slice(0,3).map(x=>x.w)].sort(()=>Math.random()-.5);arr.forEach(w=>{let b=document.createElement('button');b.className='choice';b.textContent=w;b.onclick=()=>{if(w===item.w){b.classList.add('correct');document.getElementById('meaningFeedback').textContent='Correct! ⭐';award();meaningIndex++;setTimeout(initMeaning,650)}else{b.classList.add('wrong');document.getElementById('meaningFeedback').textContent='Try again!'} };c.appendChild(b)})}
+function initOpp(){let pair=oppPairs[oppIndex%oppPairs.length];document.getElementById('oppQ').textContent='What is the opposite of “'+pair[0]+'”?';let c=document.getElementById('oppChoices');c.innerHTML='';let arr=[pair[1],...words.filter(x=>x.w!==pair[0]&&x.w!==pair[1]).sort(()=>Math.random()-.5).slice(0,3).map(x=>x.w)].sort(()=>Math.random()-.5);arr.forEach(w=>{let b=document.createElement('button');b.className='choice';b.textContent=w;b.onclick=()=>{if(w===pair[1]){b.classList.add('correct');document.getElementById('oppFeedback').textContent='Yes! Opposites! ⭐';award();oppIndex++;setTimeout(initOpp,650)}else{b.classList.add('wrong');document.getElementById('oppFeedback').textContent='Not this one. Try again!'}};c.appendChild(b)})}
+const spellWords=[['q_ick','quick','⚡'],['d_fficult','difficult','🧩'],['exc_ting','exciting','🎢'],['b_r_ing','boring','🥱'],['br_ve','brave','🦁'],['c_reful','careful','🛡️'],['am_zing','amazing','✨']];
+function initSpell(){let [mask,w,e]=spellWords[spellIndex%spellWords.length];document.getElementById('spellEmoji').textContent=e;document.getElementById('spellQ').textContent=mask.replaceAll('_','_ ');document.getElementById('spellInput').value='';document.getElementById('spellFeedback').textContent=''}
+function checkSpell(){let correct=spellWords[spellIndex%spellWords.length][1];let val=document.getElementById('spellInput').value.trim().toLowerCase();let f=document.getElementById('spellFeedback');if(val===correct){f.textContent='🌟 Excellent spelling!';award();spellIndex++;setTimeout(initSpell,650)}else f.textContent='Try again. Check the missing letters!'}
+let audioNow=null, audioButton=null, audioFile=null, audioSeek=null, audioTime=null;
+const audioDock=document.getElementById('audioDock'), dockToggle=document.getElementById('dockToggle'), dockSeek=document.getElementById('dockSeek'), dockTime=document.getElementById('dockTime');
+function fmtTime(t){if(!Number.isFinite(t))return '0:00';let m=Math.floor(t/60),sec=Math.floor(t%60);return m+':'+String(sec).padStart(2,'0')}
+function playAudio(btn,fn){
+ if(audioNow && audioFile===fn){if(audioNow.paused){audioNow.play().then(()=>btn.textContent='⏸ Pause').catch(()=>{});}else{audioNow.pause();btn.textContent=btn.dataset.playLabel||'🔊 Play';}return;}
+ if(audioNow){audioNow.pause();audioNow.currentTime=0;}
+ if(audioButton&&audioButton!==btn)audioButton.textContent=audioButton.dataset.playLabel||'🔊 Play';
+ audioNow=new Audio(ASSETS[fn]);audioFile=fn;audioButton=btn;btn.dataset.playLabel=btn.dataset.playLabel||btn.textContent.replace('⏸ Pause','🔊 Play');btn.textContent='⏸ Pause';
+ let row=btn.closest('.media-row'),panel=row.querySelector('.audio-seek');
+ if(!panel){panel=document.createElement('div');panel.className='audio-seek';panel.innerHTML='<span class="audio-time">0:00 / 0:00</span><input type="range" min="0" max="100" step="0.1" value="0" aria-label="Seek audio">';row.appendChild(panel);}
+ audioTime=panel.querySelector('.audio-time');audioSeek=panel.querySelector('input');
+ audioDock.classList.add('visible');
+ dockToggle.textContent='⏸ Pause';
+ dockSeek.oninput=()=>{if(audioNow&&Number.isFinite(audioNow.duration)){audioNow.currentTime=Number(dockSeek.value)}};
+ dockToggle.onclick=()=>{if(!audioNow)return;if(audioNow.paused){audioNow.play().then(()=>{dockToggle.textContent='⏸ Pause';if(audioButton)audioButton.textContent='⏸ Pause'}).catch(()=>{});}else{audioNow.pause();dockToggle.textContent='▶ Play';if(audioButton)audioButton.textContent=audioButton.dataset.playLabel||'🔊 Play';}};
+ audioSeek.oninput=()=>{if(audioNow&&Number.isFinite(audioNow.duration)){audioNow.currentTime=Number(audioSeek.value);audioTime.textContent=fmtTime(audioNow.currentTime)+' / '+fmtTime(audioNow.duration)}};
+ audioNow.addEventListener('loadedmetadata',()=>{audioSeek.max=audioNow.duration||100;dockSeek.max=audioNow.duration||100;audioTime.textContent='0:00 / '+fmtTime(audioNow.duration);dockTime.textContent=audioTime.textContent});
+ audioNow.ontimeupdate=()=>{if(audioNow){audioSeek.value=audioNow.currentTime;dockSeek.max=audioNow.duration||100;dockSeek.value=audioNow.currentTime;audioTime.textContent=fmtTime(audioNow.currentTime)+' / '+fmtTime(audioNow.duration);dockTime.textContent=audioTime.textContent}};
+ audioNow.onended=()=>{btn.textContent=btn.dataset.playLabel||'🔊 Play';audioNow=null;audioFile=null;audioButton=null;audioDock.classList.remove('visible');};
+ audioNow.onerror=()=>{btn.textContent=btn.dataset.playLabel||'🔊 Play';alert('Audio could not be loaded.');};audioNow.play().catch(()=>btn.textContent=btn.dataset.playLabel||'🔊 Play');
+}
+function zoomPage(button,factor){
+ const wrap=button.closest('.book-wrap'),img=wrap.querySelector('.book-page');
+ if(!wrap||!img)return;
+ let width=Number(img.dataset.zoomWidth||100)*factor;
+ width=Math.max(60,Math.min(220,width));
+ img.dataset.zoomWidth=width;
+ img.style.setProperty('width',width+'%','important');
+ img.style.setProperty('max-width','none','important');
+ img.style.setProperty('max-height','none','important');
+ img.style.setProperty('height','auto','important');
+ wrap.style.overflow='auto';
+ const reset=wrap.querySelector('.zoom-reset');
+ if(reset)reset.textContent=Math.round(width)+'%';
+}
+function resetZoom(button){
+ const wrap=button.closest('.book-wrap'),img=wrap.querySelector('.book-page');
+ if(!wrap||!img)return;
+ img.dataset.zoomWidth=100;
+ img.style.setProperty('width','100%','important');
+ img.style.setProperty('max-width','100%','important');
+ img.style.setProperty('max-height','calc(100vh - 240px)','important');
+ img.style.setProperty('height','auto','important');
+ wrap.scrollTo({left:0,top:0,behavior:'smooth'});
+ button.textContent='100%';
+}
+function openVideo(name){let fn=Object.keys(ASSETS).find(k=>k.toLowerCase().includes(name.toLowerCase().replaceAll("'","")));if(!fn){const map={'Language video':'KBNGESS_KidsBox_Level4_Unit2_Language_video.mp4','Song video':'KBNGESS_KidsBox_Level4_Unit2_Song_video.mp4','Karaoke video':'KBNGESS_KidsBox_Level4_Unit2_Karaoke_video.mp4',"Lock's sounds and spelling video":'KBNGESS_KidsBox_Level4_Unit2_Locks_sounds_and_spelling_video.mp4','Story video':'KBNGESS_KidsBox_Level4_Unit2_Story_video.mp4','CLIL video':'KBNGESS_KidsBox_Level4_Unit2_CLIL_video.mp4'};fn=map[name]}let v=document.getElementById('videoPlayer');v.src=ASSETS[fn];document.getElementById('videoModal').classList.add('open');v.play().catch(()=>{})}
+function closeVideo(){let v=document.getElementById('videoPlayer');v.pause();v.removeAttribute('src');v.load();document.getElementById('videoModal').classList.remove('open')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeVideo()});
+
+const extraSets={
+ activitiesGrid:[
+ ['You do this on a skateboard.','outside','outside|inside'],
+ ['You move to music. You can do it in a sports hall.','inside','outside|inside'],
+ ['You swim in a lake or at an outdoor sports centre.','outside','outside|inside'],
+ ['You need a boat and water.','outside','outside|inside'],
+ ['You do this on an ice rink.','inside','outside|inside'],
+ ['You put on roller skates and move along the path in the park.','outside','outside|inside']
+ ],
+ grammarGrid:[
+ ['My brother ___ to learn how to climb.','wants','want|wants|doesn’t wants'],
+ ['We ___ want to go ice skating today.','don’t','doesn’t|don’t|isn’t'],
+ ['She wants ___ learn to sail.','to','to|for|at'],
+ ['Do your friends want to skateboard? Yes, they ___.','do','do|does|are'],
+ ['Tom ___ want to fish. He prefers swimming.','doesn’t','don’t|doesn’t|isn’t'],
+ ['I want to learn ___ to roller skate.','how','what|how|where']
+ ],
+ placesGrid:[
+ ['You can go ice skating here.','ice rink','park|ice rink|road|lake|skate park'],
+ ['You can sail here. There is a lot of water.','lake','park|ice rink|road|lake|skate park'],
+ ['You can practise skateboarding here.','skate park','park|ice rink|road|lake|skate park'],
+ ['You can learn to ride a bike here.','road','park|ice rink|road|lake|skate park'],
+ ['You can walk, play and relax here.','park','park|ice rink|road|lake|skate park'],
+ ['You mustn’t skateboard here because cars use it.','road','park|ice rink|road|lake|skate park']
+ ],
+ storyGrid:[
+ ['Why do Lock and Key visit Peter’s school?','To talk about their work','To teach Maths|To talk about their work|To play a concert'],
+ ['What do the detectives say they do?','They help people and find people and things','They paint pictures|They help people and find people and things|They teach children'],
+ ['What happens when lunchtime arrives?','The children go to lunch','The children go to lunch|The detectives go home|The lesson starts'],
+ ['What do Lock and Key decide to do when they see the ball?','Have a quick game','Have a quick game|Go swimming|Start dancing'],
+ ['What happens during the game?','The ball gets away and there is a goal','They win a trophy|The ball gets away and there is a goal|They catch a thief'],
+ ['Which word best describes the detectives’ game?','Exciting','boring|exciting|careful']
+ ],
+ bottleGrid:[
+ ['What do you need to play Bottle Bounce?','string, a ball and plastic bottles','a net and two bats|string, a ball and plastic bottles|a bicycle and a helmet'],
+ ['Where do you hang the bottles?','near a wall','near a wall|under a table|on a tree'],
+ ['How many players can play?','2–4','1–2|2–4|5–8'],
+ ['The ball bounces ___ off the wall.','quickly','quickly|quick|quickness'],
+ ['Wear a helmet so you don’t hurt yourself ___.','badly','badly|bad|worse'],
+ ['The player who hits the most bottles ___.','wins','win|winning|wins']
+ ]
+};
+function buildExtra(id){const root=document.getElementById(id);if(!root)return;root.innerHTML='';extraSets[id].forEach((q,i)=>{let card=document.createElement('div');card.className='extra-card';let label=document.createElement('label');label.textContent=(i+1)+'. '+q[0];let sel=document.createElement('select');sel.dataset.answer=q[1];sel.innerHTML='<option value="">Choose an answer…</option>'+q[2].split('|').map(v=>'<option>'+v+'</option>').join('');card.append(label,sel);root.append(card)})}
+function checkExtra(gridId,feedbackId){const root=document.getElementById(gridId),fields=[...root.querySelectorAll('select')];let correct=0;fields.forEach(f=>{let ok=f.value===f.dataset.answer;f.style.borderColor=ok?'#25ad68':(f.value?'#e66a6a':'#c9e1f1');if(ok)correct++});let out=document.getElementById(feedbackId);out.textContent=correct===6?'🌟 Perfect! 6/6 correct.':`⭐ You got ${correct}/6. Review the highlighted answers and try again.`;if(correct===6&&typeof award==='function')award()}
+Object.keys(extraSets).forEach(buildExtra);
+
+
+function checkSimpleSelects(button){
+  const panel=button.closest('.task-panel');
+  const selects=[...panel.querySelectorAll('select[data-correct]')];
+  let score=0;
+  selects.forEach(sel=>{
+    const ok=sel.value===sel.dataset.correct;
+    sel.style.borderColor=ok?'#25a56a':'#e35b5b';
+    sel.style.background=ok?'#e5f8ed':'#fff0f0';
+    if(ok) score++;
+  });
+  const feedback=panel.querySelector('.feedback');
+  if(feedback) feedback.textContent=`You got ${score} out of ${selects.length} correct.`;
+}
+</script><script>
+function checkCustom(btn,normalize=false){const root=btn.closest('.custom-screen');let fields=[...root.querySelectorAll('select[data-answer],input[data-answer]')];let correct=0,total=fields.length;fields.forEach(f=>{let v=f.value.trim();let a=f.dataset.answer;let ok=normalize?(v.toLowerCase().replace(/[.!?]/g,'').replace(/\s+/g,' ')===a.toLowerCase().replace(/[.!?]/g,'').replace(/\s+/g,' ')):v.toLowerCase()===a.toLowerCase();f.style.borderColor=ok?'#20a464':(v?'#e36a6a':'#b9d8f1');if(ok)correct++});let out=root.querySelector('.extra-feedback');if(out)out.textContent=total?`⭐ ${correct} / ${total} correct. ${correct===total?'Excellent!':'Check the highlighted answers and try again.'}`:'This activity is for your own ideas.';if(correct===total&&total&&typeof award==='function')award()}
+let dragItem=null;document.querySelectorAll('.word-bank span[draggable=true]').forEach(el=>{el.addEventListener('dragstart',()=>dragItem=el);});document.querySelectorAll('.drop-zone').forEach(zone=>{zone.addEventListener('dragover',e=>e.preventDefault());zone.addEventListener('drop',e=>{e.preventDefault();if(dragItem)zone.querySelector('.drop-items').appendChild(dragItem);});});function checkDrag(btn){let root=btn.closest('.custom-screen'),zones=[...root.querySelectorAll('.drop-zone')],bank=root.querySelector('.word-bank'),waiting=bank?[...bank.querySelectorAll('span[draggable=true]')]:[],placed=[...root.querySelectorAll('.drop-items span')],total=waiting.length+placed.length,correct=0;waiting.forEach(w=>w.style.borderColor='#e36a6a');zones.forEach(z=>{let accepts=(z.dataset.accept||'').split(',');z.querySelectorAll('.drop-items span').forEach(w=>{let ok=accepts.includes(w.textContent.trim());w.style.borderColor=ok?'#20a464':'#e36a6a';if(ok)correct++})});let out=root.querySelector('.extra-feedback');out.textContent=`⭐ ${correct} / ${total} words in the correct group. ${waiting.length?'Move all the words into a group.':(correct===total?'Excellent!':'Check the highlighted words and try again.')}`;if(total>0&&waiting.length===0&&correct===total&&typeof award==='function')award()}
+</script><script>
+(function(){
+ const data=[
+  ['I think tennis is difficult.',['tennis','difficult.','I','is','think']],
+  ['We can learn to skateboard.',['skateboard.','We','to','learn','can']],
+  ["So she's the girl who likes ice skating.",['ice skating.','who','So','likes','the','girl',"she's"]],
+  ['You can play basketball inside.',['inside.','basketball','You','play','can']],
+  ['Do you want to go fishing?',['fishing?','want','Do','go','you','to']]
+ ];
+ function build(root){
+  root.querySelectorAll('[data-order-row]').forEach((row,i)=>{
+   const bank=row.querySelector('[data-order-bank]'), slots=row.querySelector('[data-order-slots]');
+   bank.innerHTML='';slots.innerHTML='';row.classList.remove('correct','incorrect');
+   const words=data[i][1];
+   let selected=null;
+   words.forEach((word,j)=>{const b=document.createElement('button');b.type='button';b.className='order-item';b.textContent=word;b.draggable=false;b.dataset.word=word;b.dataset.wordId=i+'-'+j;b.addEventListener('click',()=>{if(b.classList.contains('used'))return;bank.querySelectorAll('.order-item').forEach(x=>x.classList.remove('selected'));selected=b;b.classList.add('selected');});bank.appendChild(b);});
+   words.forEach(()=>{const slot=document.createElement('button');slot.type='button';slot.className='order-slot';slot.textContent='_____';slot.addEventListener('click',()=>{if(slot.dataset.wordId){const item=root.querySelector('[data-word-id="'+CSS.escape(slot.dataset.wordId)+'"]');if(item){item.classList.remove('used','selected');item.disabled=false;}delete slot.dataset.wordId;slot.textContent='_____';slot.classList.remove('filled');return;}if(selected&&!selected.classList.contains('used')){place(selected,slot);selected.classList.remove('selected');selected=null;}});slots.appendChild(slot);});
+  });
+ }
+ function place(item,slot){if(slot.dataset.wordId)return;slot.dataset.wordId=item.dataset.wordId;slot.textContent=item.dataset.word;slot.classList.add('filled');item.classList.add('used');item.disabled=true;}
+ window.checkSentenceOrder=function(btn){const root=btn.closest('.embedded-activity');let good=0;root.querySelectorAll('[data-order-row]').forEach((row,i)=>{const got=Array.from(row.querySelectorAll('.order-slot')).map(x=>x.dataset.wordId?x.textContent:'').join(' ').replace(/\s+/g,' ').trim();const norm=x=>x.toLowerCase().replace(/[’]/g,"'").replace(/\s+([?.!,])/g,'$1');const ok=norm(got)===norm(data[i][0]);row.classList.toggle('correct',ok);row.classList.toggle('incorrect',!ok);if(ok)good++;});const f=root.querySelector('.extra-feedback');if(f)f.textContent=good===5?'🌟 Excellent! All five sentences are correct.':good+' / 5 correct. Tap the words and their answer boxes to try again.';};
+ window.resetSentenceOrder=function(btn){const root=btn.closest('.embedded-activity');build(root);const f=root.querySelector('.extra-feedback');if(f)f.textContent='';};
+ document.addEventListener('DOMContentLoaded',()=>document.querySelectorAll('[data-activity-id="sentence-order-drag-p19"]').forEach(build));
+ if(document.readyState!=='loading')document.querySelectorAll('[data-activity-id="sentence-order-drag-p19"]').forEach(build);
+})();
+</script><script>
+function moveStoryParagraph(btn,dir){const row=btn.closest('.story-sort-row');if(!row)return;const parent=row.parentElement;const rows=[...parent.querySelectorAll('.story-sort-row')];const i=rows.indexOf(row);const j=i+dir;if(j<0||j>=rows.length)return;if(dir<0)parent.insertBefore(row,rows[j]);else parent.insertBefore(rows[j],row);}
+document.addEventListener('DOMContentLoaded',()=>{document.querySelectorAll('.story-sort-row').forEach(row=>{row.addEventListener('dragstart',e=>{row.classList.add('dragging');e.dataTransfer.setData('text/plain','story');});row.addEventListener('dragend',()=>row.classList.remove('dragging'));row.addEventListener('dragover',e=>e.preventDefault());row.addEventListener('drop',e=>{e.preventDefault();const moving=document.querySelector('.story-sort-row.dragging');if(!moving||moving===row)return;const rect=row.getBoundingClientRect();const after=e.clientY>rect.top+rect.height/2;row.parentElement.insertBefore(moving,after?row.nextSibling:row);});});});
+function checkStoryOrder(btn){const panel=btn.closest('.task-panel');const rows=[...panel.querySelectorAll('.story-sort-row')];const correct=['B.','C.','A.'];let ok=rows.length===3&&rows.every((r,i)=>r.querySelector('span').innerText.trim().startsWith(correct[i]));rows.forEach(r=>{r.style.borderColor=ok?'#27ad67':'#e5a34a'});const root=btn.closest('.embedded-activity');const out=root.querySelector('.extra-feedback');if(out)out.textContent=ok?'🌟 Excellent! The story is in the correct order.':'Move the paragraphs and try again.';if(ok&&typeof award==='function')award();}
+</script><script>
+(function(){
+ const pairs=[['quick','slow'],['difficult','easy'],['exciting','boring'],['amazing','terrible']];
+ const shuffled=a=>[...a].sort(()=>Math.random()-.5);
+ let selected=null,matched=new Set();
+ function setupPremiumWarmup(){
+  const left=document.getElementById('pwLeft'),right=document.getElementById('pwRight');
+  if(!left||left.dataset.ready==='1')return;
+  left.dataset.ready='1';
+  const make=(word,id,side)=>{
+   const b=document.createElement('button');b.type='button';b.className='pw-option';b.textContent=word;b.dataset.id=id;b.dataset.side=side;
+   b.addEventListener('click',()=>choose(b));return b;
+  };
+  shuffled(pairs).forEach(([w,o])=>left.appendChild(make(w,w,'left')));
+  shuffled(pairs).forEach(([w,o])=>right.appendChild(make(o,w,'right')));
+ }
+ function choose(btn){
+  if(btn.classList.contains('done'))return;
+  const feedback=document.getElementById('pwFeedback');
+  if(!selected||selected.dataset.side===btn.dataset.side){
+   document.querySelectorAll('.pw-option.selected').forEach(x=>x.classList.remove('selected'));
+   selected=btn;btn.classList.add('selected');feedback.textContent='Now choose its opposite!';
+   return;
+  }
+  const first=selected,second=btn;first.classList.remove('selected');selected=null;
+  if(first.dataset.id===second.dataset.id){
+   first.classList.add('done');second.classList.add('done');matched.add(first.dataset.id);
+   feedback.textContent=['Excellent! ⭐','Perfect match! 🌟','You got it! 🏅','Fantastic! 🎉'][matched.size-1];
+   document.getElementById('pwReward').textContent='⭐ '+matched.size+' / 4 pairs';
+   if(matched.size===4){
+    feedback.textContent='Amazing work! You earned all 4 stars. 🏆';
+    document.getElementById('pwContinue').disabled=false;
+   }
+  }else{
+   first.classList.add('wrong');second.classList.add('wrong');feedback.textContent='Not quite. Try another pair! 💪';
+   setTimeout(()=>{first.classList.remove('wrong');second.classList.remove('wrong')},350);
+  }
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setupPremiumWarmup);
+ else setupPremiumWarmup();
+})();
+</script><script>document.addEventListener('DOMContentLoaded',()=>{const board=document.querySelector('[data-activity-id="ab21-read-match"]');if(board){let chosen=null,matched=new Set();const status=board.querySelector('.tap-match-status');const buttons=[...board.querySelectorAll('.tap-match-column button')];const update=()=>status.textContent='⭐ '+matched.size+' / 7 matched';buttons.forEach(btn=>btn.addEventListener('click',()=>{if(btn.classList.contains('matched'))return;const side=btn.closest('.tap-match-column');if(!chosen||chosen.side===side){buttons.forEach(b=>b.classList.remove('selected'));chosen={btn,side};btn.classList.add('selected');return;}const first=chosen.btn,second=btn;first.classList.remove('selected');chosen=null;if(first.dataset.pair===second.dataset.pair){first.classList.add('matched');second.classList.add('matched');matched.add(first.dataset.pair);update();if(matched.size===7)status.textContent='🏆 Excellent! All 7 pairs are connected!';}else{first.classList.add('wrong');second.classList.add('wrong');setTimeout(()=>{first.classList.remove('wrong');second.classList.remove('wrong')},350);}}));const reset=board.querySelector('#tapMatchReset');if(reset)reset.addEventListener('click',()=>{matched.clear();chosen=null;buttons.forEach(b=>b.classList.remove('matched','selected','wrong'));update();});}document.querySelectorAll('.mission-picks button').forEach(btn=>btn.addEventListener('click',()=>{const group=btn.closest('.park-missions');group.querySelectorAll('button').forEach(b=>b.classList.remove('selected'));btn.classList.add('selected');group.querySelector('.mission-result').textContent='🎨 Your design mission: '+btn.dataset.mission;}));document.querySelectorAll('.sports-world input:not([type="checkbox"]),.adverb-table input').forEach(input=>input.addEventListener('input',()=>input.classList.toggle('cell-filled',!!input.value.trim())));});</script><div aria-live="polite" id="audioDock"><button id="dockToggle" type="button">⏸ Pause</button><div class="dock-track"><span class="audio-time" id="dockTime">0:00 / 0:00</span><input aria-label="Перемотка аудио" id="dockSeek" max="100" min="0" step="0.1" type="range" value="0"/></div></div></body></html>
